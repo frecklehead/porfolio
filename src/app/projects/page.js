@@ -168,20 +168,24 @@ const Projects = () => {
 
    const projectsData = [
     {
-  title: "LabSathi – AI-Powered Virtual Laboratory Platform",
-  description: "LabSathi is a simulation-based virtual laboratory platform that brings school science labs into students’ pockets. It offers curriculum-aligned guided labs for Chemistry, Physics, and Biology, powered by an AI agent that provides real-time feedback and supports self-paced learning in an interactive virtual environment.",
-  Source: "https://github.com/frecklehead/labsathi",
+      title: "Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM",
+      description: "Controller-level detector for ARP poisoning, SSL stripping, session hijacking and DNS hijacking in software-defined networks. A Ryu controller extracts 25 per-flow features and scores them with a CNN+LSTM, then blocks the attacker inline. Accepted at 10Con; live Mininet attacks were flagged within 5–20 seconds.",
+      Source: "https://github.com/frecklehead/model_dl",
+      tags: ["Python", "Ryu", "Mininet", "Open vSwitch", "Keras", "CNN+LSTM", "Network Security"]
+    },
+    {
+      title: "eSewa × WWF Hackathon — Real-Time AI System",
+      description: "Built a real-time AI system for eSewa in a hackathon: a cross-platform Flutter app backed by a containerized Python service, shipped over a single weekend.",
+      Source: "https://github.com/nocriteriaforaevaaaaa/EsewaXWWF",
+      tags: ["Flutter", "Python", "Docker", "AI", "Hackathon"]
+    },
+    {
+      title: "LabSathi – Virtual Science Labs with RAG Agents",
+      description: "Winner, Locus Hack-a-Week 2025. Curriculum-aligned simulated Chemistry, Physics and Biology experiments for students without school labs. Retrieval-augmented AI agents give real-time, retrieval-grounded feedback during experiments and support self-paced learning.",
+      Source: "https://github.com/frecklehead/labsathi",
       videoUrl: "https://youtu.be/kCKpnImUdPs",
-  tags: [
-    "AI Agent",
-    "Virtual Laboratory",
-    "Simulation-Based Learning",
-    "EdTech",
-    "Self-Paced Learning",
-    "Curriculum-Based Labs",
-    "STEM Education"
-  ]
-},
+      tags: ["Next.js", "RAG", "AI Agents", "Python", "EdTech", "Simulation"]
+    },
 {
   title: "EduPerks – Student Discount Platform with OCR Verification",
   description: "EduPerks is a student-only benefits platform that verifies enrolled students using OCR and AI-powered document validation. Built with Next.js, Tesseract.js, Prisma, and PostgreSQL, it enables secure access to exclusive discounts while allowing businesses to confidently offer student-only deals through a partner dashboard.",
@@ -199,18 +203,24 @@ const Projects = () => {
   ]
 },
     {
-      title: 'Rakshya-Kawach',
-      description: "An innovative web application that simulates job interviews using AI. Features include real-time speech recognition, dynamic question generation based on job descriptions, and immediate feedback on responses. Built with Rect for the frontend and integrated with Gemini's API for natural language processing.",
-      Source: "https://github.com/frecklehead/rk",
-      videoUrl: "https://www.youtube.com/watch?v=AOAALfqe9D8", 
-      tags: ["Tenserflow.js", "Three.js","Posenet","GeminiAPI"]
+      title: "Sambridha Kisan – Crop Recommendation & Price Tracker",
+      description: "Django platform that recommends crops and tracks market prices for farmers. Built through the Samsung Innovation Campus AI programme.",
+      Source: "https://github.com/frecklehead/SIC-AI-Project",
+      tags: ["Django", "Python", "Machine Learning", "AgriTech"]
     },
     {
-      title: 'AI Interviewer',
-      description: "An innovative web application that simulates job interviews using AI. Features include real-time speech recognition, dynamic question generation based on job descriptions, and immediate feedback on responses. Built with Rect for the frontend and integrated with Gemini's API for natural language processing.",
+      title: 'Rakshya-Kawach — AI for Women’s Safety',
+      description: "PoseNet pose estimation plus LSTM motion recognition give real-time self-defense feedback, visualised in 3D with Three.js. Includes SOS alerts, live location tracking and an NLP therapist chatbot.",
+      Source: "https://github.com/frecklehead/rk",
+      videoUrl: "https://www.youtube.com/watch?v=AOAALfqe9D8", 
+      tags: ["TensorFlow.js", "Three.js", "PoseNet", "LSTM", "NLP", "Gemini API"]
+    },
+    {
+      title: 'Prepify — AI Interview Coach',
+      description: "Gemini-powered interview coach with speech, sentiment and voice-tone feedback. It generates role-specific questions from a job description and scores each answer instantly.",
       Source: "https://github.com/frecklehead/Interview_master",
       videoUrl: "https://youtu.be/W_kAuqjCuyA", 
-      tags: ['Firebase', 'GeminiAPI', 'Speech Recognition', 'AI']
+      tags: ['Firebase', 'Gemini API', 'Speech Recognition', 'Sentiment Analysis', 'AI']
     },
     {
       title: 'Ambulance Booking System',

@@ -72,7 +72,7 @@ const Hero = () => {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-900/50 bg-emerald-950/30 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 text-emerald-500" />
               <span className="text-xs sm:text-sm text-emerald-400 font-medium tracking-wide uppercase">
-                Open to Work
+                Final-year ECE · Open to Work
               </span>
               <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
             </div>
@@ -85,15 +85,16 @@ const Hero = () => {
                 Prashamsa Aryal
               </span>
               <span className="block bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-400 bg-clip-text text-transparent">
-                Full-Stack Developer
+                AI &amp; Full-Stack Engineer
               </span>
             </h1>
           </div>
 
           {/* Description */}
-          <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed px-4">
-            Building modern web applications with <span className="text-emerald-400 font-semibold">Next.js</span>, <span className="text-emerald-400 font-semibold">React</span>, and <span className="text-emerald-400 font-semibold">AI</span>. 
-            Turning ideas into elegant digital experiences.
+          <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed px-4">
+            Final-year Electronics &amp; Communication Engineering student at <span className="text-emerald-400 font-semibold">Pulchowk Campus</span>.
+            I build and evaluate AI systems: <span className="text-emerald-400 font-semibold">network-security ML</span>,
+            retrieval-augmented learning tools, and real-time pose understanding — alongside full-stack web products.
           </p>
 
           {/* Buttons */}

@@ -4,52 +4,48 @@ import { motion } from 'framer-motion';
 import {
   Code2,
   Database,
-  Zap,
   Brain,
   Palette,
   Cpu,
   GitBranch,
-  Cloud,
-  TestTube,
-  Landmark,
 } from 'lucide-react';
 
 const Skills = () => {
   const skillCategories = [
     {
+      title: "Languages",
+      icon: Cpu,
+      skills: ["Python", "C/C++", "TypeScript", "JavaScript"],
+      color: "from-emerald-400 to-emerald-600"
+    },
+    {
+      title: "AI & ML",
+      icon: Brain,
+      skills: ["TensorFlow", "Keras", "TensorFlow.js", "CNN/LSTM", "NLP", "RAG & LLM agents (Gemini)"],
+      color: "from-green-400 to-green-600"
+    },
+    {
       title: "Frontend",
       icon: Palette,
-      skills: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Framer Motion", "Shadcn UI"],
-      color: "from-emerald-400 to-emerald-600"
+      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Shadcn UI"],
+      color: "from-teal-400 to-teal-600"
     },
     {
       title: "Backend",
       icon: Code2,
-      skills: ["Node.js", "Django", "Python", "Express", "REST APIs", "Authentication"],
-      color: "from-green-400 to-green-600"
+      skills: ["Django", "FastAPI", "Node.js", "Express", "REST APIs", "Authentication"],
+      color: "from-emerald-400 to-green-500"
     },
     {
       title: "Databases",
       icon: Database,
       skills: ["PostgreSQL", "MongoDB", "Firebase", "Prisma ORM", "Redis", "MySQL"],
-      color: "from-teal-400 to-teal-600"
-    },
-    {
-      title: "AI & ML",
-      icon: Brain,
-      skills: ["TensorFlow.js", "Machine Learning", "NLP", "Gemini API", "NumPy", "Scikit-learn"],
-      color: "from-emerald-400 to-green-500"
-    },
-    {
-      title: "Tools & DevOps",
-      icon: Zap,
-      skills: ["Git", "Docker", "VS Code", "Vercel", "GitHub", "CI/CD"],
       color: "from-green-400 to-emerald-600"
     },
     {
-      title: "Specializations",
-      icon: Cpu,
-      skills: ["OCR (Tesseract.js)", "3D Graphics (Three.js)", "Speech Recognition", "Real-time Chat", "Virtual Labs"],
+      title: "Systems & DevOps",
+      icon: GitBranch,
+      skills: ["Mininet", "Ryu (SDN)", "Docker", "Git", "GCP", "Linux"],
       color: "from-green-400 to-green-600"
     },
   ];

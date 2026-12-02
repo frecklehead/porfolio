@@ -150,7 +150,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-gray-200">Location</p>
-                    <p className="text-gray-400">Nepal</p>
+                    <p className="text-gray-400">Kathmandu, Nepal</p>
                   </div>
                 </motion.div>
 
@@ -162,8 +162,10 @@ const Contact = () => {
                     <Phone className="w-6 h-6 text-emerald-400" />
                   </div>
                   <div>
-                    <p className="font-semibold text-gray-200">Response Time</p>
-                    <p className="text-gray-400">24-48 hours</p>
+                    <p className="font-semibold text-gray-200">Phone</p>
+                    <a href="tel:+977984739007" className="text-gray-400 hover:text-emerald-300 transition-colors">
+                      +977-984739007
+                    </a>
                   </div>
                 </motion.div>
               </div>
