@@ -224,14 +224,14 @@ const Projects = () => {
     },
     {
       title: 'Ambulance Booking System',
-      description: "A real-time ambulance booking and tracking system that connects patients with nearby ambulances during emergencies. Features include live location tracking, shortest route calculation, and priority-based dispatch system. Built with React Native for cross-platform support and Firebase for real-time updates.",
+      description: "A real-time ambulance booking and tracking system that connects patients with nearby ambulances during emergencies. Features include live location tracking, shortest-route calculation and priority-based dispatch, built with Next.js, Clerk and Leaflet.",
       Source: "https://github.com/frecklehead/Ambulance-booking-App",
       videoUrl: "https://youtu.be/xUPruoKC2LE", 
-      tags: ['Next.js', 'Clerk', 'Leaflet.js','Shadcn','Typescript']
+      tags: ['Next.js', 'Clerk', 'Leaflet.js', 'Shadcn UI', 'TypeScript']
     },
     {
-      title: 'Digit-Recognizer',
-      description: "This Django project provides a simple web application that allows users to draw digits on a canvas and receive a prediction of the digit. The prediction is powered by a machine learning model trained on the MNIST dataset.",
+      title: 'Digit Recognizer',
+      description: "A Django web app where users draw a digit on a canvas and a model trained on MNIST predicts it.",
       link: "https://x.com/aryal_prashamsa/status/1801974728418050056",
       Source: "https://github.com/frecklehead/Digit-Predictor-MNIST-",
       videoUrl: "https://youtu.be/hNLDad_hzcs",
@@ -239,15 +239,15 @@ const Projects = () => {
     },
     {
       title: 'Hamro Dokaan',
-      description: "An django based web application for small business owner to have their own platform of e-commerce with direct customer communication via direct messaging.",
+      description: "A Django-based e-commerce platform for small business owners, with direct customer communication through built-in messaging.",
       link: "https://youtu.be/VtPlaFJdzNE",
       Source: "https://github.com/frecklehead/Online-Marketplace",
       videoUrl: "https://youtu.be/VtPlaFJdzNE",
       tags: ['Django', 'E-commerce', 'Real-time Chat']
     },
     {
-      title: 'Ecllipses',
-      description: 'An threejs based web app with visually appealing animations of ecllipes especially designed for kids where they can know anyhting about ecllipses where I contribured the Frontend Part creating a flipbook animation.',
+      title: 'Eclipses',
+      description: 'A Three.js web app that explains eclipses to kids through visually appealing animations. I contributed the frontend flipbook animation.',
       link: "https://github.com/frecklehead/SpaceApps",
       Source: "",
       tags: ['Three.js', 'Animation', 'Educational']
@@ -260,7 +260,7 @@ const Projects = () => {
     },
     {
       title: "Movie Recommender App",
-      description: "Recommend you what to watch next based on 10000 movie dataset, made using steamlit. Features collaborative filtering and content-based recommendation systems with an intuitive user interface.",
+      description: "Recommends what to watch next from a 10,000-movie dataset, built with Streamlit. Includes collaborative filtering, content-based recommendations and a simple UI.",
      link: "https://x.com/aryal_prashamsa/status/1808559331392245829",
       tags: ['Streamlit', 'Recommendation System', 'Data Science', 'Python']
     },
