@@ -34,7 +34,7 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black">
       {/* Animated background with dark green accents */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0" aria-hidden="true">
         {/* Base gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black"></div>
         
@@ -70,7 +70,7 @@ const Hero = () => {
           {/* Badge */}
           <div className="flex justify-center animate-fade-in">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-900/50 bg-emerald-950/30 backdrop-blur-sm">
-              <Sparkles className="w-4 h-4 text-emerald-500" />
+              <Sparkles className="w-4 h-4 text-emerald-500" aria-hidden="true" />
               <span className="text-xs sm:text-sm text-emerald-400 font-medium tracking-wide uppercase">
                 Final-year ECE · Open to Work
               </span>
@@ -127,7 +127,7 @@ const Hero = () => {
                 className="group p-3 rounded-lg border border-emerald-900/50 hover:border-emerald-700 bg-emerald-950/20 hover:bg-emerald-950/40 text-emerald-500 hover:text-emerald-400 transition-all duration-300 hover:scale-110 backdrop-blur-sm"
                 aria-label={link.label}
               >
-                <link.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                <link.icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -136,6 +136,7 @@ const Hero = () => {
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
             <a 
               href="#projects"
+              aria-label="Scroll to projects"
               className="flex flex-col items-center gap-2 text-emerald-700 hover:text-emerald-500 transition-colors group"
             >
               <span className="text-xs font-medium tracking-wider uppercase opacity-70 group-hover:opacity-100 transition-opacity">
