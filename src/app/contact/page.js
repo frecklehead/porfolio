@@ -186,6 +186,7 @@ const Contact = () => {
                   <motion.a
                     key={idx}
                     href={social.link}
+                    aria-label={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative p-4 rounded-xl bg-black/40 border border-emerald-500/20 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden backdrop-blur-sm"
@@ -195,7 +196,7 @@ const Contact = () => {
                     <div className={`absolute inset-0 bg-gradient-to-br ${social.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
                     
                     <div className="relative">
-                      <social.icon className="w-6 h-6 text-emerald-400 group-hover:text-emerald-300 mb-2 transition-colors" />
+                      <social.icon className="w-6 h-6 text-emerald-400 group-hover:text-emerald-300 mb-2 transition-colors" aria-hidden="true" />
                       <p className="font-semibold text-sm text-gray-200">{social.label}</p>
                       <p className="text-xs text-gray-400 group-hover:text-emerald-400 transition-colors mt-1">
                         {social.text}
