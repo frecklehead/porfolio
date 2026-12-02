@@ -1,7 +1,7 @@
 "use client"
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const ContentSlider = ({ slides }) => {
@@ -155,6 +155,14 @@ const About = () => {
             10Con-accepted researcher. I still believe the best hex colour is
             <span className="text-green-900 font-semibold"> #00FF00</span>.
           </p>
+          <a
+            href="/resume.pdf"
+            download
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-emerald-500 hover:shadow-lg hover:shadow-emerald-600/30"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download CV
+          </a>
         </div>
       )
     },
@@ -182,6 +190,27 @@ const About = () => {
             These days I oscillate between research notebooks, Django and Next.js codebases, and far
             too many terminal tabs. 👩‍💻
           </p>
+        </div>
+      )
+    },
+    {
+      subtitle: "Where I've worked & trained",
+      title: "Experience & Training",
+      image: "/IMG_2574.JPG",
+      content: (
+        <div className="space-y-5">
+          <div>
+            <h5 className="font-semibold text-green-900">Saubhagya Group — Full-Stack Developer Intern</h5>
+            <p>Six months building full-stack web features and shipping production changes with the team.</p>
+          </div>
+          <div>
+            <h5 className="font-semibold text-green-900">Samsung Innovation Campus</h5>
+            <p>Completed the Python Programming (2025) and Artificial Intelligence courses.</p>
+          </div>
+          <div>
+            <h5 className="font-semibold text-green-900">APNIC Academy / FutureLearn</h5>
+            <p>Asia Pacific Internet Engineering Program (2025), covering internet infrastructure and networking.</p>
+          </div>
         </div>
       )
     },
