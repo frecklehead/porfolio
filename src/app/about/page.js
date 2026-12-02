@@ -141,13 +141,19 @@ const About = () => {
       content: (
         <div className="space-y-4">
           <h5>🌿 Debug.green(whoAmI)</h5>
-          <p><span>
-          Just your friendly neighborhood code whisperer who believes the best hex color is</span> <span className='text-green-900 font-semibold'  >#00FF00 </span>(and all its gorgeous variants). If my life were a CSS file, everything would have a 
-          <p className='font-semibold'>background-color: green;</p>
-       
+          <p>
+            I&apos;m Prashamsa — a final-year Electronics &amp; Communication Engineering student at
+            <span className="font-semibold"> Pulchowk Campus</span> who builds and evaluates AI systems.
           </p>
           <p>
-          I'm that quirky soul who oscillates between intense nerd mode and casual chaos – think of me as a part-time genius with a full-time sense of humor. Sushi rolls are my kryptonite.I've mastered the art of being seriously unserious.
+            My work sits between <span className="text-green-900 font-semibold">machine learning</span> and
+            full-stack engineering: network-security ML, retrieval-augmented learning tools, and real-time
+            pose understanding.
+          </p>
+          <p>
+            I&apos;m currently Chairperson of IEEE WIE Pulchowk, a Locus Hack-a-Week winner, and a
+            10Con-accepted researcher. I still believe the best hex colour is
+            <span className="text-green-900 font-semibold"> #00FF00</span>.
           </p>
         </div>
       )
@@ -159,15 +165,22 @@ const About = () => {
       content: (
         <div className="space-y-4">
           <p>
-          🚀 Picture this: It's 2020, and there I was, diving into tech like a curious cat discovering a ball of yarn for the first time!
-            
+            🚀 I started in web development — the usual weather apps and e-commerce sites — then got
+            pulled into ML by a question I couldn&apos;t shake: how do you know when a network is lying to you?
           </p>
           <p>
-          Then BAM! 🦠 Lockdown hits, and I had this brilliant idea to become a competitive programming genius. Started strong with DSA but let's just say my relationship with algorithmic problems became more of a long-distance thing 🤪. College rolled around 🎓, and I joined the "Weather App Developers Anonymous" club - you know, because everyone needs to make at least one weather app to be a real developer!
+            That became my minor project: a CNN+LSTM detector for man-in-the-middle attacks in
+            software-defined networks, accepted at 10Con. Around the same time, LabSathi won
+            Locus Hack-a-Week 2025, and I&apos;ve been building AI tools with real users since.
           </p>
-
           <p>
-          But here's where it gets good! 🎭 After swimming through oceans of documentation and turning YouTube tutorials into my personal Netflix series, something magical happened. Now I'm whipping up code like a tech chef, no training wheels needed! 👨‍🍳💻 Each project is a new adventure, and I'm just getting started on this wild coding journey! 🚀
+            I&apos;ve also interned for six months as a full-stack developer at Saubhagya Group, and
+            completed Samsung Innovation Campus (Python &amp; AI) and APNIC Academy&apos;s Asia Pacific
+            Internet Engineering programme.
+          </p>
+          <p>
+            These days I oscillate between research notebooks, Django and Next.js codebases, and far
+            too many terminal tabs. 👩‍💻
           </p>
         </div>
       )
@@ -179,7 +192,7 @@ const About = () => {
       content :(
       <div className="space-y-4">
           <p>
-   When I'm not wrestling with code 💻, you'll find me wandering mountain trails  🏔️🐐. A jack-of-all-trades bouncing between basketball courts 🏀 and impromptu karaoke sessions 🎤, mastering none but loving all!
+   When I&apos;m not wrestling with code 💻, you&apos;ll find me wandering mountain trails 🏔️🐐. A jack-of-all-trades bouncing between basketball courts 🏀 and impromptu karaoke sessions 🎤, mastering none but loving all!
 </p>
 
 <p>
@@ -195,13 +208,12 @@ const About = () => {
       content: (
         <div className="space-y-4">
           <p>
-            I'm dedicated to creating innovative solutions that positively impact 
-            people's lives. My goal is to continue growing as a developer while 
-            contributing to meaningful projects.
+            I want to build AI systems that are useful, inspectable and accessible — especially for
+            students and communities who are usually the last to get new tools.
           </p>
           <p>
-            I aim to collaborate with like-minded individuals and organizations 
-            that share my passion for using technology to solve real-world problems.
+            That means continuing research in network security and applied ML, shipping products people
+            actually use, and growing the next group of women in engineering through IEEE WIE.
           </p>
         </div>
       )

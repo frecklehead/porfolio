@@ -8,19 +8,29 @@ const Achievements = () => {
     {
       icon: Trophy,
       category: "Competitions",
-      title: "Winner - Locus Hack-A-Week",
-      description: "Won first place for developing an AI-powered  virtual laboratory for rural students",
+      title: "Winner — Locus Hack-a-Week 2025",
+      description: "First place for LabSathi, an AI-powered virtual laboratory that brings guided science experiments to rural students.",
+      date: "2025"
+    },
+    {
+      icon: Award,
+      category: "Research",
+      title: "Paper accepted at 10Con",
+      description: "“Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM” — a controller-level detector that also blocks the attacker inline.",
       date: "2026"
     },
-    
-    
-    
-    
+    {
+      icon: Star,
+      category: "Competitions",
+      title: "IEEE Xtreme 24-Hour Programming Competition",
+      description: "Ranked 579 globally in the IEEE Xtreme 24-hour programming challenge.",
+      date: "2024"
+    },
     {
       icon: Trophy,
       category: "Speaking",
-      title: "Tokha-Municipality Debate Competition Winner",
-      description: "Won the Debate Competition organized by Tokha municipality on Democracy Day",
+      title: "Tokha Municipality Debate Competition Winner",
+      description: "Won the debate competition organised by Tokha Municipality on Democracy Day.",
       date: "2019"
     }
   ];
