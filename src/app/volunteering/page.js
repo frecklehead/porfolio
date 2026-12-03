@@ -55,7 +55,7 @@ const Volunteering = () => {
   };
 
   return (
-    <section id="volunteering" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black via-slate-900 to-black border-t border-emerald-500/20">
+    <section id="volunteering" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#eef9f2] via-[#e6f6ed] to-[#eef9f2] border-t border-[#d3ecdd]">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -66,12 +66,12 @@ const Volunteering = () => {
           className="mb-12"
         >
           <div className="flex items-center gap-3 mb-4">
-            <Heart className="h-8 w-8 text-emerald-600" />
-            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-green-400 bg-clip-text text-transparent">
+            <Heart className="h-8 w-8 text-[#3f8f6b]" />
+            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent">
               Volunteering & Impact
             </h2>
           </div>
-          <p className="text-gray-400 text-lg max-w-2xl">
+          <p className="text-[#4a6b5c] text-lg max-w-2xl">
             Dedicated to giving back to the community and helping others grow
           </p>
         </motion.div>
@@ -89,39 +89,41 @@ const Volunteering = () => {
               key={index}
               variants={itemVariants}
               whileHover={{ x: 5 }}
-              className="group relative overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/40 to-black backdrop-blur-sm p-6 sm:p-8 transition-all duration-300 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20"
+              className="group relative overflow-hidden rounded-xl border border-[#cfe9db] bg-white/80 backdrop-blur-sm p-6 sm:p-8 shadow-[0_8px_30px_rgba(47,125,91,0.06)] transition-all duration-300 hover:border-[#8cc9ab] hover:shadow-2xl hover:shadow-[#4f9d7a]/15"
             >
               {/* Background accent */}
-              <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#b7e4c7]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
               <div className="relative z-10">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#1f3d30] group-hover:text-[#2f7d5b] transition-colors mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-emerald-400 font-semibold mb-3">
+                    <p className="text-[#2f7d5b] font-semibold mb-3">
                       {item.organization}
                     </p>
                   </div>
-                  <div className="px-4 py-2 bg-emerald-600/20 border border-emerald-500/50 rounded-lg whitespace-nowrap">
-                    <p className="text-emerald-300 font-semibold text-sm">
-                      {item.impact}
-                    </p>
-                  </div>
+                  {item.impact && (
+                    <div className="px-4 py-2 bg-[#e3f5ea] border border-[#c6e8d5] rounded-lg whitespace-nowrap">
+                      <p className="text-[#256a4c] font-semibold text-sm">
+                        {item.impact}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
-                <p className="text-gray-300 mb-4 leading-relaxed">
+                <p className="text-[#4a6b5c] mb-4 leading-relaxed">
                   {item.description}
                 </p>
 
-                <div className="flex flex-wrap gap-4 text-sm text-gray-400">
+                <div className="flex flex-wrap gap-4 text-sm text-[#557565]">
                   <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-emerald-600" />
+                    <Calendar className="h-4 w-4 text-[#3f8f6b]" />
                     <span>{item.duration}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-emerald-600" />
+                    <MapPin className="h-4 w-4 text-[#3f8f6b]" />
                     <span>{item.location}</span>
                   </div>
                 </div>

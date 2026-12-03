@@ -13,9 +13,9 @@ const getYoutubeId = (url) => {
 
 const VideoDialog = ({ isOpen, onClose, videoId }) => (
   <Dialog open={isOpen} onOpenChange={onClose}>
-    <DialogContent className="sm:max-w-4xl bg-black border-emerald-500/30">
+    <DialogContent className="sm:max-w-4xl bg-white border-[#c6e8d5]">
       <DialogHeader>
-        <DialogTitle className="text-white">Project Demo</DialogTitle>
+        <DialogTitle className="text-[#1f3d30]">Project Demo</DialogTitle>
       </DialogHeader>
       <div className="aspect-video w-full">
         <iframe
@@ -60,13 +60,13 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
         onMouseLeave={() => setIsHovered(false)}
         className="h-full"
       >
-        <div className={`relative h-full rounded-xl border border-emerald-500/20 bg-gradient-to-br from-emerald-950/30 to-black overflow-hidden backdrop-blur-sm transition-all duration-300 ${
-          isHovered ? 'border-emerald-500/60 shadow-2xl shadow-emerald-500/20' : ''
+        <div className={`relative h-full rounded-xl border border-[#cfe9db] bg-white/80 overflow-hidden shadow-sm backdrop-blur-sm transition-all duration-300 ${
+          isHovered ? 'border-[#8cc9ab] shadow-2xl shadow-[#4f9d7a]/15' : ''
         }`}>
           {/* Video/Image Section */}
           {youtubeId && (
             <div 
-              className="relative w-full pt-[56.25%] bg-gradient-to-br from-slate-800 to-slate-900 overflow-hidden cursor-pointer group"
+              className="relative w-full pt-[56.25%] bg-gradient-to-br from-[#eaf7ef] to-[#d9f0e3] overflow-hidden cursor-pointer group"
               onClick={() => setShowVideo(true)}
             >
               <img
@@ -75,7 +75,7 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
                 className="absolute top-0 left-0 w-full h-full object-cover"
               />
               <motion.div 
-                className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-center"
+                className="absolute inset-0 bg-gradient-to-t from-[#1f3d30]/70 via-[#1f3d30]/20 to-transparent flex items-center justify-center"
                 animate={{ opacity: isHovered ? 1 : 0.4 }}
                 transition={{ duration: 0.3 }}
               >
@@ -83,8 +83,8 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
                   animate={{ scale: isHovered ? 1.2 : 1 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="bg-black/40 backdrop-blur-sm rounded-full p-4 shadow-2xl">
-                    <Play className="h-8 w-8 text-emerald-300 fill-emerald-300" />
+                  <div className="bg-white/70 backdrop-blur-sm rounded-full p-4 shadow-2xl">
+                    <Play className="h-8 w-8 text-[#2f7d5b] fill-[#2f7d5b]" />
                   </div>
                 </motion.div>
               </motion.div>
@@ -95,7 +95,7 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
           <div className="p-6 sm:p-8 flex flex-col h-full">
             {/* Title and Links */}
             <div className="flex justify-between items-start gap-4 mb-4">
-              <h3 className="text-xl sm:text-2xl font-bold text-white flex-1 leading-snug">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#1f3d30] flex-1 leading-snug">
                 {title}
               </h3>
               <div className="flex gap-2 flex-shrink-0">
@@ -104,7 +104,7 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg border border-emerald-500/30 text-emerald-400 hover:border-emerald-400 hover:bg-emerald-500/10 transition-all"
+                    className="p-2 rounded-lg border border-[#c6e8d5] text-[#3f8f6b] hover:border-[#8cc9ab] hover:bg-[#e3f5ea] transition-all"
                     whileHover={{ scale: 1.1, rotate: 10 }}
                     whileTap={{ scale: 0.9 }}
                   >
@@ -116,7 +116,7 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
                     href={Source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg border border-emerald-500/30 text-emerald-400 hover:border-emerald-400 hover:bg-emerald-500/10 transition-all"
+                    className="p-2 rounded-lg border border-[#c6e8d5] text-[#3f8f6b] hover:border-[#8cc9ab] hover:bg-[#e3f5ea] transition-all"
                     whileHover={{ scale: 1.1, rotate: -10 }}
                     whileTap={{ scale: 0.9 }}
                   >
@@ -127,7 +127,7 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
             </div>
 
             {/* Description - Full visible */}
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 flex-grow">
+            <p className="text-[#4a6b5c] text-sm sm:text-base leading-relaxed mb-6 flex-grow">
               {description}
             </p>
 
@@ -137,7 +137,7 @@ const Project = ({ title, description, link, Source, videoUrl, tags = [], index 
                 {tags.map((tag, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 text-xs font-medium rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"
+                    className="px-3 py-1 text-xs font-medium rounded-full bg-[#e3f5ea] border border-[#c6e8d5] text-[#256a4c]"
                   >
                     {tag}
                   </span>
@@ -276,11 +276,11 @@ const Projects = () => {
   );
 
   return (
-    <section id="projects" className="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-black via-slate-900 to-black">
-      {/* Background elements with green theme */}
+    <section id="projects" className="py-20 sm:py-32 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-b from-[#eef9f2] via-[#e6f6ed] to-[#eef9f2]">
+      {/* Background elements with pastel green theme */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-green-600/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#b7e4c7]/30 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#a8d8bf]/30 rounded-full blur-3xl"></div>
       </div>
 
       <motion.div
@@ -298,12 +298,12 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="bg-gradient-to-r from-emerald-400 to-green-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent">
               Featured Projects
             </span>
           </motion.h2>
           <motion.p 
-            className="text-lg text-gray-300 max-w-2xl mx-auto"
+            className="text-lg text-[#4a6b5c] max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -322,13 +322,13 @@ const Projects = () => {
           transition={{ delay: 0.1 }}
         >
           <div className="relative w-full max-w-md">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-emerald-400/60" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-[#557565]" />
             <input
               type="text"
               placeholder="Search projects..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-white placeholder-gray-400 focus:outline-none focus:border-emerald-400 focus:bg-emerald-950/50 transition-all backdrop-blur-sm"
+              className="w-full pl-12 pr-4 py-3 rounded-lg bg-white/80 border border-[#c6e8d5] text-[#1f3d30] placeholder-[#5c7a6a] focus:outline-none focus:border-[#8cc9ab] focus:bg-white transition-all shadow-sm backdrop-blur-sm"
             />
           </div>
         </motion.div>
@@ -352,7 +352,7 @@ const Projects = () => {
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-400 text-lg">No projects found matching your search.</p>
+            <p className="text-[#557565] text-lg">No projects found matching your search.</p>
           </div>
         )}
       </motion.div>
