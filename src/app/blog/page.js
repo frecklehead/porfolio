@@ -14,7 +14,7 @@ const Blog = () => {
   const fetchMediumBlogs = async () => {
     try {
       setLoading(true);
-      const mediumUsername = 'prashamsaaryal';
+      const mediumUsername = 'aryal-prashamsa';
       const response = await fetch(
         `https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@${mediumUsername}`
       );
@@ -218,7 +218,7 @@ const Blog = () => {
           >
             <p className="text-[#4a6b5c] text-lg">No blog posts found. Visit Medium for more content.</p>
             <a
-              href="https://medium.com/@prashamsaaryal"
+              href="https://medium.com/@aryal-prashamsa"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mt-6 px-8 py-3 bg-gradient-to-r from-[#35845f] to-[#2f7d5b] text-white font-semibold rounded-lg shadow-lg shadow-[#4f9d7a]/25 hover:shadow-2xl hover:shadow-[#4f9d7a]/30 transition-all duration-300"

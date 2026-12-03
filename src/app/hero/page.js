@@ -32,9 +32,9 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#f5fcf7]">
-      {/* Animated background with soft pastel green accents */}
-      <div className="absolute inset-0">
+    <section className="relative min-h-screen w-full overflow-hidden bg-black">
+      {/* Animated background with dark green accents */}
+      <div className="absolute inset-0" aria-hidden="true">
         {/* Base gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#f7fdf9] via-[#eef9f2] to-[#e2f4e9]"></div>
         
@@ -69,10 +69,10 @@ const Hero = () => {
           
           {/* Badge */}
           <div className="flex justify-center animate-fade-in">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#bfe3cf] bg-white/70 backdrop-blur-sm shadow-sm">
-              <Sparkles className="w-4 h-4 text-[#3f8f6b]" />
-              <span className="text-xs sm:text-sm text-[#2f7d5b] font-medium tracking-wide uppercase">
-                Open to Work
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-900/50 bg-emerald-950/30 backdrop-blur-sm">
+              <Sparkles className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+              <span className="text-xs sm:text-sm text-emerald-400 font-medium tracking-wide uppercase">
+                Final-year ECE · Open to Work
               </span>
               <span className="w-2 h-2 bg-[#5bb287] rounded-full animate-pulse"></span>
             </div>
@@ -84,16 +84,17 @@ const Hero = () => {
               <span className="block text-[#1f3d30] mb-2">
                 Prashamsa Aryal
               </span>
-              <span className="block bg-gradient-to-r from-[#256a4c] via-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent">
-                Full-Stack Developer
+              <span className="block bg-gradient-to-r from-emerald-400 via-green-500 to-emerald-400 bg-clip-text text-transparent">
+                AI &amp; Full-Stack Engineer
               </span>
             </h1>
           </div>
 
           {/* Description */}
-          <p className="text-base sm:text-lg md:text-xl text-[#4a6b5c] max-w-2xl mx-auto leading-relaxed px-4">
-            Building modern web applications with <span className="text-[#2f7d5b] font-semibold">Next.js</span>, <span className="text-[#2f7d5b] font-semibold">React</span>, and <span className="text-[#2f7d5b] font-semibold">AI</span>. 
-            Turning ideas into elegant digital experiences.
+          <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed px-4">
+            Final-year Electronics &amp; Communication Engineering student at <span className="text-emerald-400 font-semibold">Pulchowk Campus</span>.
+            I build and evaluate AI systems: <span className="text-emerald-400 font-semibold">network-security ML</span>,
+            retrieval-augmented learning tools, and real-time pose understanding — alongside full-stack web products.
           </p>
 
           {/* Buttons */}
@@ -126,7 +127,7 @@ const Hero = () => {
                 className="group p-3 rounded-lg border border-[#c6e8d5] hover:border-[#8cc9ab] bg-white/60 hover:bg-white text-[#3f8f6b] hover:text-[#2f7d5b] transition-all duration-300 hover:scale-110 shadow-sm backdrop-blur-sm"
                 aria-label={link.label}
               >
-                <link.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                <link.icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -135,7 +136,8 @@ const Hero = () => {
           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
             <a 
               href="#projects"
-              className="flex flex-col items-center gap-2 text-[#557565] hover:text-[#2f7d5b] transition-colors group"
+              aria-label="Scroll to projects"
+              className="flex flex-col items-center gap-2 text-emerald-700 hover:text-emerald-500 transition-colors group"
             >
               <span className="text-xs font-medium tracking-wider uppercase opacity-70 group-hover:opacity-100 transition-opacity">
                 Scroll

@@ -38,7 +38,8 @@ const NavBar = () => {
 
   return (
     <motion.nav 
-      className="bg-white/70 backdrop-blur-md fixed w-full top-0 left-0 z-50 border-b border-[#d3ecdd]"
+      aria-label="Main navigation"
+      className="bg-black/80 backdrop-blur-md fixed w-full top-0 left-0 z-50 border-b border-emerald-500/20"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
@@ -85,7 +86,10 @@ const NavBar = () => {
           <div className="md:hidden flex items-center">
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-[#1f3d30] hover:bg-[#e3f5ea] focus:outline-none transition-colors duration-200"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-white/20 focus:outline-none transition-colors duration-200"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
               aria-label="Toggle navigation menu"
@@ -102,7 +106,8 @@ const NavBar = () => {
 
       {/* Mobile menu */}
       <motion.div 
-        className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-white/95 backdrop-blur-md border-b border-[#d3ecdd]`}
+        id="mobile-menu"
+        className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-emerald-700/95 backdrop-blur-md`}
         initial={{ opacity: 0, height: 0 }}
         animate={{ opacity: isOpen ? 1 : 0, height: isOpen ? 'auto' : 0 }}
         transition={{ duration: 0.3 }}

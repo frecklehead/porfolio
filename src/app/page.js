@@ -9,7 +9,7 @@ import Contact from "./contact/page";
 
 export default function Home() {
   return (
-    <div className="relative bg-gradient-to-b from-[#f5fcf7] via-[#eaf7ef] to-[#ddf1e5] text-[#1f3d30]">
+    <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black">
       <Hero />
       <Projects />
       <Skills />

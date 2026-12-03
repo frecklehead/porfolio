@@ -6,12 +6,20 @@ import { Heart, Calendar, MapPin } from 'lucide-react';
 const Volunteering = () => {
   const volunteeringData = [
     {
+      title: "Chairperson",
+      organization: "IEEE Women in Engineering, Pulchowk Affinity Group",
+      duration: "2025 - Present",
+      location: "Pulchowk Campus, Nepal",
+      description: "Lead women-led outreach programmes on AI systems and cybersecurity, plus workshops and technical events for the chapter.",
+      impact: "Women-led AI & security outreach"
+    },
+    {
       title: "Webmaster",
-      organization: "Women in Engineering",
-      duration: "2023 - Present",
-      location: "Kathmandu, Nepal",
-      description: "Designed and maintained the WIE  website  https://edu.ieee.org/np-iep-wie/",
-      
+      organization: "IEEE Women in Engineering, Pulchowk Affinity Group",
+      duration: "June 2024 - 2025",
+      location: "Pulchowk Campus, Nepal",
+      description: "Built and maintained the chapter website (https://edu.ieee.org/np-iep-wie/) and contributed to CYBERSHIKSHIT, a security-literacy programme for middle schoolers.",
+      impact: "CYBERSHIKSHIT"
     },
     {
       title: "Open Source Contributor",

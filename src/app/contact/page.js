@@ -148,8 +148,8 @@ const Contact = () => {
                     <MapPin className="w-6 h-6 text-[#3f8f6b]" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#1f3d30]">Location</p>
-                    <p className="text-[#4a6b5c]">Nepal</p>
+                    <p className="font-semibold text-gray-200">Location</p>
+                    <p className="text-gray-400">Kathmandu, Nepal</p>
                   </div>
                 </motion.div>
 
@@ -161,8 +161,10 @@ const Contact = () => {
                     <Phone className="w-6 h-6 text-[#3f8f6b]" />
                   </div>
                   <div>
-                    <p className="font-semibold text-[#1f3d30]">Response Time</p>
-                    <p className="text-[#4a6b5c]">24-48 hours</p>
+                    <p className="font-semibold text-gray-200">Phone</p>
+                    <a href="tel:+977984739007" className="text-gray-400 hover:text-emerald-300 transition-colors">
+                      +977-984739007
+                    </a>
                   </div>
                 </motion.div>
               </div>
@@ -183,6 +185,7 @@ const Contact = () => {
                   <motion.a
                     key={idx}
                     href={social.link}
+                    aria-label={social.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group relative p-4 rounded-xl bg-white/70 border border-[#d3ecdd] hover:border-[#8cc9ab] transition-all duration-300 overflow-hidden shadow-sm backdrop-blur-sm"
@@ -192,9 +195,9 @@ const Contact = () => {
                     <div className={`absolute inset-0 bg-gradient-to-br ${social.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
                     
                     <div className="relative">
-                      <social.icon className="w-6 h-6 text-[#3f8f6b] group-hover:text-[#2f7d5b] mb-2 transition-colors" />
-                      <p className="font-semibold text-sm text-[#1f3d30]">{social.label}</p>
-                      <p className="text-xs text-[#557565] group-hover:text-[#2f7d5b] transition-colors mt-1">
+                      <social.icon className="w-6 h-6 text-emerald-400 group-hover:text-emerald-300 mb-2 transition-colors" aria-hidden="true" />
+                      <p className="font-semibold text-sm text-gray-200">{social.label}</p>
+                      <p className="text-xs text-gray-400 group-hover:text-emerald-400 transition-colors mt-1">
                         {social.text}
                       </p>
                     </div>

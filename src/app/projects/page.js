@@ -168,20 +168,24 @@ const Projects = () => {
 
    const projectsData = [
     {
-  title: "LabSathi – AI-Powered Virtual Laboratory Platform",
-  description: "LabSathi is a simulation-based virtual laboratory platform that brings school science labs into students’ pockets. It offers curriculum-aligned guided labs for Chemistry, Physics, and Biology, powered by an AI agent that provides real-time feedback and supports self-paced learning in an interactive virtual environment.",
-  Source: "https://github.com/frecklehead/labsathi",
+      title: "Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM",
+      description: "Controller-level detector for ARP poisoning, SSL stripping, session hijacking and DNS hijacking in software-defined networks. A Ryu controller extracts 25 per-flow features and scores them with a CNN+LSTM, then blocks the attacker inline. Accepted at 10Con; live Mininet attacks were flagged within 5–20 seconds.",
+      Source: "https://github.com/frecklehead/model_dl",
+      tags: ["Python", "Ryu", "Mininet", "Open vSwitch", "Keras", "CNN+LSTM", "Network Security"]
+    },
+    {
+      title: "eSewa × WWF Hackathon — Real-Time AI System",
+      description: "Built a real-time AI system for eSewa in a hackathon: a cross-platform Flutter app backed by a containerized Python service, shipped over a single weekend.",
+      Source: "https://github.com/nocriteriaforaevaaaaa/EsewaXWWF",
+      tags: ["Flutter", "Python", "Docker", "AI", "Hackathon"]
+    },
+    {
+      title: "LabSathi – Virtual Science Labs with RAG Agents",
+      description: "Winner, Locus Hack-a-Week 2025. Curriculum-aligned simulated Chemistry, Physics and Biology experiments for students without school labs. Retrieval-augmented AI agents give real-time, retrieval-grounded feedback during experiments and support self-paced learning.",
+      Source: "https://github.com/frecklehead/labsathi",
       videoUrl: "https://youtu.be/kCKpnImUdPs",
-  tags: [
-    "AI Agent",
-    "Virtual Laboratory",
-    "Simulation-Based Learning",
-    "EdTech",
-    "Self-Paced Learning",
-    "Curriculum-Based Labs",
-    "STEM Education"
-  ]
-},
+      tags: ["Next.js", "RAG", "AI Agents", "Python", "EdTech", "Simulation"]
+    },
 {
   title: "EduPerks – Student Discount Platform with OCR Verification",
   description: "EduPerks is a student-only benefits platform that verifies enrolled students using OCR and AI-powered document validation. Built with Next.js, Tesseract.js, Prisma, and PostgreSQL, it enables secure access to exclusive discounts while allowing businesses to confidently offer student-only deals through a partner dashboard.",
@@ -199,29 +203,35 @@ const Projects = () => {
   ]
 },
     {
-      title: 'Rakshya-Kawach',
-      description: "An innovative web application that simulates job interviews using AI. Features include real-time speech recognition, dynamic question generation based on job descriptions, and immediate feedback on responses. Built with Rect for the frontend and integrated with Gemini's API for natural language processing.",
-      Source: "https://github.com/frecklehead/rk",
-      videoUrl: "https://www.youtube.com/watch?v=AOAALfqe9D8", 
-      tags: ["Tenserflow.js", "Three.js","Posenet","GeminiAPI"]
+      title: "Sambridha Kisan – Crop Recommendation & Price Tracker",
+      description: "Django platform that recommends crops and tracks market prices for farmers. Built through the Samsung Innovation Campus AI programme.",
+      Source: "https://github.com/frecklehead/SIC-AI-Project",
+      tags: ["Django", "Python", "Machine Learning", "AgriTech"]
     },
     {
-      title: 'AI Interviewer',
-      description: "An innovative web application that simulates job interviews using AI. Features include real-time speech recognition, dynamic question generation based on job descriptions, and immediate feedback on responses. Built with Rect for the frontend and integrated with Gemini's API for natural language processing.",
+      title: 'Rakshya-Kawach — AI for Women’s Safety',
+      description: "PoseNet pose estimation plus LSTM motion recognition give real-time self-defense feedback, visualised in 3D with Three.js. Includes SOS alerts, live location tracking and an NLP therapist chatbot.",
+      Source: "https://github.com/frecklehead/rk",
+      videoUrl: "https://www.youtube.com/watch?v=AOAALfqe9D8", 
+      tags: ["TensorFlow.js", "Three.js", "PoseNet", "LSTM", "NLP", "Gemini API"]
+    },
+    {
+      title: 'Prepify — AI Interview Coach',
+      description: "Gemini-powered interview coach with speech, sentiment and voice-tone feedback. It generates role-specific questions from a job description and scores each answer instantly.",
       Source: "https://github.com/frecklehead/Interview_master",
       videoUrl: "https://youtu.be/W_kAuqjCuyA", 
-      tags: ['Firebase', 'GeminiAPI', 'Speech Recognition', 'AI']
+      tags: ['Firebase', 'Gemini API', 'Speech Recognition', 'Sentiment Analysis', 'AI']
     },
     {
       title: 'Ambulance Booking System',
-      description: "A real-time ambulance booking and tracking system that connects patients with nearby ambulances during emergencies. Features include live location tracking, shortest route calculation, and priority-based dispatch system. Built with React Native for cross-platform support and Firebase for real-time updates.",
+      description: "A real-time ambulance booking and tracking system that connects patients with nearby ambulances during emergencies. Features include live location tracking, shortest-route calculation and priority-based dispatch, built with Next.js, Clerk and Leaflet.",
       Source: "https://github.com/frecklehead/Ambulance-booking-App",
       videoUrl: "https://youtu.be/xUPruoKC2LE", 
-      tags: ['Next.js', 'Clerk', 'Leaflet.js','Shadcn','Typescript']
+      tags: ['Next.js', 'Clerk', 'Leaflet.js', 'Shadcn UI', 'TypeScript']
     },
     {
-      title: 'Digit-Recognizer',
-      description: "This Django project provides a simple web application that allows users to draw digits on a canvas and receive a prediction of the digit. The prediction is powered by a machine learning model trained on the MNIST dataset.",
+      title: 'Digit Recognizer',
+      description: "A Django web app where users draw a digit on a canvas and a model trained on MNIST predicts it.",
       link: "https://x.com/aryal_prashamsa/status/1801974728418050056",
       Source: "https://github.com/frecklehead/Digit-Predictor-MNIST-",
       videoUrl: "https://youtu.be/hNLDad_hzcs",
@@ -229,15 +239,15 @@ const Projects = () => {
     },
     {
       title: 'Hamro Dokaan',
-      description: "An django based web application for small business owner to have their own platform of e-commerce with direct customer communication via direct messaging.",
+      description: "A Django-based e-commerce platform for small business owners, with direct customer communication through built-in messaging.",
       link: "https://youtu.be/VtPlaFJdzNE",
       Source: "https://github.com/frecklehead/Online-Marketplace",
       videoUrl: "https://youtu.be/VtPlaFJdzNE",
       tags: ['Django', 'E-commerce', 'Real-time Chat']
     },
     {
-      title: 'Ecllipses',
-      description: 'An threejs based web app with visually appealing animations of ecllipes especially designed for kids where they can know anyhting about ecllipses where I contribured the Frontend Part creating a flipbook animation.',
+      title: 'Eclipses',
+      description: 'A Three.js web app that explains eclipses to kids through visually appealing animations. I contributed the frontend flipbook animation.',
       link: "https://github.com/frecklehead/SpaceApps",
       Source: "",
       tags: ['Three.js', 'Animation', 'Educational']
@@ -250,7 +260,7 @@ const Projects = () => {
     },
     {
       title: "Movie Recommender App",
-      description: "Recommend you what to watch next based on 10000 movie dataset, made using steamlit. Features collaborative filtering and content-based recommendation systems with an intuitive user interface.",
+      description: "Recommends what to watch next from a 10,000-movie dataset, built with Streamlit. Includes collaborative filtering, content-based recommendations and a simple UI.",
      link: "https://x.com/aryal_prashamsa/status/1808559331392245829",
       tags: ['Streamlit', 'Recommendation System', 'Data Science', 'Python']
     },

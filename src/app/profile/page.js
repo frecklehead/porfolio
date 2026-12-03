@@ -86,8 +86,8 @@ const Profile = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span className="inline-block px-4 py-2 bg-white/70 text-[#2f7d5b] rounded-full text-sm font-semibold border border-[#c6e8d5] backdrop-blur-sm">
-                  🚀 Full-Stack Developer & Builder
+                <span className="inline-block px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold">
+                  🚀 Final-year ECE · AI &amp; Full-Stack
                 </span>
               </motion.div>
 
@@ -108,7 +108,7 @@ const Profile = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
                 >
-                  Building the Future with Code & AI
+                  Building and evaluating AI systems
                 </motion.h2>
               </div>
             </motion.div>
@@ -117,9 +117,10 @@ const Profile = () => {
               variants={itemVariants}
               className="text-lg text-[#4a6b5c] leading-relaxed max-w-2xl"
             >
-              I'm a full-stack engineer passionate about creating impactful products that solve real problems. 
-              With expertise in AI/ML, cloud technologies, and modern web development, I transform complex challenges 
-              into elegant solutions. Currently focused on EdTech innovations and building scalable systems.
+              I&apos;m a final-year Electronics &amp; Communication Engineering student at Pulchowk Campus.
+              I build and evaluate AI systems — network-security ML, retrieval-augmented learning tools, and
+              real-time pose understanding — alongside full-stack web products. Locus Hack-a-Week winner,
+              10Con-accepted researcher, and Chairperson of IEEE WIE Pulchowk.
             </motion.p>
 
             <motion.div
@@ -130,7 +131,7 @@ const Profile = () => {
                 ✨ Featured Skills
               </p>
               <div className="flex flex-wrap gap-2">
-                {["React", "Next.js", "AI/ML", "Python", "Node.js", "Cloud"].map((skill, idx) => (
+                {["Python", "TensorFlow", "Next.js", "React", "Django", "Docker"].map((skill, idx) => (
                   <motion.span
                     key={idx}
                     className="px-3 py-1.5 bg-[#e3f5ea] text-[#256a4c] text-sm font-medium border border-[#c6e8d5] rounded-full"
@@ -222,8 +223,8 @@ const Profile = () => {
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 3, repeat: Infinity }}
                 >
-                  <p className="font-bold text-[#2f7d5b] text-sm">500+</p>
-                  <p className="text-xs text-[#4a6b5c]">Projects Built</p>
+                  <p className="font-bold text-emerald-700 text-sm">Locus</p>
+                  <p className="text-xs text-gray-600">Hack-a-Week winner</p>
                 </motion.div>
 
                 <motion.div
@@ -231,8 +232,8 @@ const Profile = () => {
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
                 >
-                  <p className="font-bold text-[#3f8f6b] text-sm">5+ Yrs</p>
-                  <p className="text-xs text-[#4a6b5c]">Experience</p>
+                  <p className="font-bold text-teal-700 text-sm">10Con</p>
+                  <p className="text-xs text-gray-600">Research accepted</p>
                 </motion.div>
               </div>
             </motion.div>
