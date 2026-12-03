@@ -43,29 +43,29 @@ const Profile = () => {
   };
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com/frecklehead", label: "GitHub", color: "hover:text-gray-800" },
+    { icon: Github, href: "https://github.com/frecklehead", label: "GitHub", color: "hover:text-[#1f3d30]" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/prashamsa-aryal-07840224b/", label: "LinkedIn", color: "hover:text-blue-600" },
     { icon: Youtube, href: "https://www.youtube.com/@afreck", label: "YouTube", color: "hover:text-red-600" },
     { icon: Mail, href: "mailto:prashamsa35np@gmail.com", label: "Email", color: "hover:text-orange-600" },
   ];
 
   return (
-    <section className="relative min-h-screen px-4 py-20 md:py-32 overflow-hidden pt-24 md:pt-32 bg-gradient-to-b from-white via-emerald-50/30 to-white">
+    <section className="relative min-h-screen px-4 py-20 md:py-32 overflow-hidden pt-24 md:pt-32 bg-gradient-to-b from-[#f5fcf7] via-[#eaf7ef] to-[#ddf1e5]">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Animated gradient orbs */}
         <motion.div
-          className="absolute top-10 -left-32 w-64 h-64 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20"
+          className="absolute top-10 -left-32 w-64 h-64 bg-[#b7e4c7] rounded-full filter blur-3xl opacity-40"
           animate={{ y: [0, 50, 0], x: [0, 30, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute top-1/3 -right-32 w-64 h-64 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20"
+          className="absolute top-1/3 -right-32 w-64 h-64 bg-[#cdeedd] rounded-full filter blur-3xl opacity-50"
           animate={{ y: [0, -50, 0], x: [0, -30, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: 1 }}
         />
         <motion.div
-          className="absolute -bottom-32 left-1/3 w-72 h-72 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15"
+          className="absolute -bottom-32 left-1/3 w-72 h-72 bg-[#a8d8bf] rounded-full filter blur-3xl opacity-30"
           animate={{ y: [0, 50, 0], x: [0, -50, 0] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut", delay: 2 }}
         />
@@ -86,7 +86,7 @@ const Profile = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span className="inline-block px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold">
+                <span className="inline-block px-4 py-2 bg-white/70 text-[#2f7d5b] rounded-full text-sm font-semibold border border-[#c6e8d5] backdrop-blur-sm">
                   🚀 Full-Stack Developer & Builder
                 </span>
               </motion.div>
@@ -98,12 +98,12 @@ const Profile = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                  <span className="bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-[#256a4c] via-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent">
                     Prashamsa Aryal
                   </span>
                 </motion.h1>
                 <motion.h2
-                  className="text-2xl md:text-3xl font-semibold text-gray-700 mt-2"
+                  className="text-2xl md:text-3xl font-semibold text-[#3f5f50] mt-2"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3 }}
@@ -115,7 +115,7 @@ const Profile = () => {
 
             <motion.p
               variants={itemVariants}
-              className="text-lg text-gray-600 leading-relaxed max-w-2xl"
+              className="text-lg text-[#4a6b5c] leading-relaxed max-w-2xl"
             >
               I'm a full-stack engineer passionate about creating impactful products that solve real problems. 
               With expertise in AI/ML, cloud technologies, and modern web development, I transform complex challenges 
@@ -126,14 +126,14 @@ const Profile = () => {
               variants={itemVariants}
               className="space-y-4 pt-4"
             >
-              <p className="text-sm font-semibold text-emerald-700 uppercase tracking-wider">
+              <p className="text-sm font-semibold text-[#2f7d5b] uppercase tracking-wider">
                 ✨ Featured Skills
               </p>
               <div className="flex flex-wrap gap-2">
                 {["React", "Next.js", "AI/ML", "Python", "Node.js", "Cloud"].map((skill, idx) => (
                   <motion.span
                     key={idx}
-                    className="px-3 py-1.5 bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 text-sm font-medium border border-emerald-200 rounded-full"
+                    className="px-3 py-1.5 bg-[#e3f5ea] text-[#256a4c] text-sm font-medium border border-[#c6e8d5] rounded-full"
                     whileHover={{ scale: 1.05 }}
                   >
                     {skill}
@@ -149,7 +149,7 @@ const Profile = () => {
             >
               <motion.a
                 href="#projects"
-                className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-[#35845f] to-[#2f7d5b] text-white rounded-lg font-semibold shadow-lg shadow-[#4f9d7a]/25 hover:shadow-xl hover:shadow-[#4f9d7a]/30 transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -159,7 +159,7 @@ const Profile = () => {
 
               <motion.a
                 href="#blog"
-                className="inline-flex items-center justify-center px-8 py-4 border-2 border-emerald-600 text-emerald-600 rounded-lg font-semibold hover:bg-emerald-50 transition-all duration-300"
+                className="inline-flex items-center justify-center px-8 py-4 border-2 border-[#8cc9ab] text-[#2f7d5b] rounded-lg font-semibold hover:bg-white/70 transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -173,7 +173,7 @@ const Profile = () => {
               variants={itemVariants}
               className="flex items-center gap-4 pt-4"
             >
-              <p className="text-sm text-gray-600 font-medium">Connect with me:</p>
+              <p className="text-sm text-[#4a6b5c] font-medium">Connect with me:</p>
               <div className="flex gap-3">
                 {socialLinks.map((social, idx) => (
                   <motion.a
@@ -181,7 +181,7 @@ const Profile = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`p-3 rounded-full bg-gradient-to-br from-emerald-100 to-teal-100 text-emerald-700 transition-colors duration-300 ${social.color}`}
+                    className={`p-3 rounded-full bg-[#e3f5ea] text-[#256a4c] transition-colors duration-300 ${social.color}`}
                     whileHover={{ scale: 1.2, rotate: 10 }}
                     whileTap={{ scale: 0.9 }}
                     title={social.label}
@@ -204,7 +204,7 @@ const Profile = () => {
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
               {/* Glowing background */}
-              <div className="absolute -inset-8 bg-gradient-to-r from-emerald-400 via-green-400 to-teal-400 rounded-3xl blur-2xl opacity-25 group-hover:opacity-40 transition duration-1000 animate-pulse" />
+              <div className="absolute -inset-8 bg-gradient-to-r from-[#8cc9ab] via-[#b7e4c7] to-[#cdeedd] rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition duration-1000 animate-pulse" />
 
               {/* Image container */}
               <div className="relative">
@@ -222,8 +222,8 @@ const Profile = () => {
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 3, repeat: Infinity }}
                 >
-                  <p className="font-bold text-emerald-700 text-sm">500+</p>
-                  <p className="text-xs text-gray-600">Projects Built</p>
+                  <p className="font-bold text-[#2f7d5b] text-sm">500+</p>
+                  <p className="text-xs text-[#4a6b5c]">Projects Built</p>
                 </motion.div>
 
                 <motion.div
@@ -231,8 +231,8 @@ const Profile = () => {
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
                 >
-                  <p className="font-bold text-teal-700 text-sm">5+ Yrs</p>
-                  <p className="text-xs text-gray-600">Experience</p>
+                  <p className="font-bold text-[#3f8f6b] text-sm">5+ Yrs</p>
+                  <p className="text-xs text-[#4a6b5c]">Experience</p>
                 </motion.div>
               </div>
             </motion.div>
@@ -245,10 +245,10 @@ const Profile = () => {
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <p className="text-sm text-gray-600 mb-2">Scroll to explore</p>
-          <div className="w-6 h-10 border-2 border-emerald-600 rounded-full flex justify-center">
+          <p className="text-sm text-[#557565] mb-2">Scroll to explore</p>
+          <div className="w-6 h-10 border-2 border-[#4f9d7a] rounded-full flex justify-center">
             <motion.div
-              className="w-1.5 h-2 bg-emerald-600 rounded-full mt-2"
+              className="w-1.5 h-2 bg-[#35845f] rounded-full mt-2"
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
             />

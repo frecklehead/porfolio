@@ -1,7 +1,7 @@
 "use client"
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Star, Award, Zap } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 
 const Achievements = () => {
   const achievementsData = [
@@ -48,7 +48,7 @@ const Achievements = () => {
   };
 
   return (
-    <section id="achievements" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black via-slate-900 to-black border-t border-emerald-500/20">
+    <section id="achievements" className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#eef9f2] via-[#e6f6ed] to-[#eef9f2] border-t border-[#d3ecdd]">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -59,12 +59,12 @@ const Achievements = () => {
           className="mb-12"
         >
           <div className="flex items-center gap-3 mb-4">
-            <Trophy className="h-8 w-8 text-emerald-600" />
-            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-green-400 bg-clip-text text-transparent">
+            <Trophy className="h-8 w-8 text-[#3f8f6b]" />
+            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent">
               Achievements & Recognition
             </h2>
           </div>
-          <p className="text-gray-400 text-lg max-w-2xl">
+          <p className="text-[#4a6b5c] text-lg max-w-2xl">
             Milestones and recognitions earned through dedication and hard work
           </p>
         </motion.div>
@@ -84,34 +84,34 @@ const Achievements = () => {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/40 to-black backdrop-blur-sm p-6 transition-all duration-300 hover:border-emerald-500/60 hover:shadow-2xl hover:shadow-emerald-500/20"
+                className="group relative overflow-hidden rounded-xl border border-[#cfe9db] bg-white/80 backdrop-blur-sm p-6 shadow-[0_8px_30px_rgba(47,125,91,0.06)] transition-all duration-300 hover:border-[#8cc9ab] hover:shadow-2xl hover:shadow-[#4f9d7a]/15"
               >
                 {/* Background accent */}
-                <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#b7e4c7]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 
                 <div className="relative z-10">
                   {/* Icon and Category */}
                   <div className="flex items-start justify-between mb-4">
-                    <div className="p-3 bg-emerald-600/20 border border-emerald-500/50 rounded-lg">
-                      <IconComponent className="h-6 w-6 text-emerald-400" />
+                    <div className="p-3 bg-[#e3f5ea] border border-[#c6e8d5] rounded-lg">
+                      <IconComponent className="h-6 w-6 text-[#2f7d5b]" />
                     </div>
-                    <span className="px-3 py-1 bg-emerald-600/20 border border-emerald-500/30 rounded-full text-xs font-semibold text-emerald-300">
+                    <span className="px-3 py-1 bg-white/80 border border-[#c6e8d5] rounded-full text-xs font-semibold text-[#2f7d5b]">
                       {achievement.category}
                     </span>
                   </div>
 
                   {/* Title and Description */}
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
+                  <h3 className="text-lg font-bold text-[#1f3d30] mb-2 group-hover:text-[#2f7d5b] transition-colors">
                     {achievement.title}
                   </h3>
                   
-                  <p className="text-gray-400 text-sm mb-4 leading-relaxed">
+                  <p className="text-[#4a6b5c] text-sm mb-4 leading-relaxed">
                     {achievement.description}
                   </p>
 
                   {/* Date */}
-                  <div className="pt-4 border-t border-emerald-500/20">
-                    <p className="text-xs text-emerald-600/60 font-semibold">
+                  <div className="pt-4 border-t border-[#d3ecdd]">
+                    <p className="text-xs text-[#2f7d5b] font-semibold">
                       {achievement.date}
                     </p>
                   </div>

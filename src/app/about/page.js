@@ -27,7 +27,7 @@ const ContentSlider = ({ slides }) => {
       <div className="absolute top-1/2 -translate-y-1/2 w-full flex justify-between z-10 px-4">
         <motion.button
           onClick={prevSlide}
-          className="bg-emerald-900/60 hover:bg-emerald-800/80 text-emerald-300 p-3 rounded-full shadow-lg transition-all border border-emerald-500/30 backdrop-blur-sm"
+          className="bg-white/80 hover:bg-white text-[#2f7d5b] p-3 rounded-full shadow-md transition-all border border-[#c6e8d5] backdrop-blur-sm"
           whileHover={{ scale: 1.2, x: -5 }}
           whileTap={{ scale: 0.9 }}
         >
@@ -35,7 +35,7 @@ const ContentSlider = ({ slides }) => {
         </motion.button>
         <motion.button
           onClick={nextSlide}
-          className="bg-emerald-900/60 hover:bg-emerald-800/80 text-emerald-300 p-3 rounded-full shadow-lg transition-all border border-emerald-500/30 backdrop-blur-sm"
+          className="bg-white/80 hover:bg-white text-[#2f7d5b] p-3 rounded-full shadow-md transition-all border border-[#c6e8d5] backdrop-blur-sm"
           whileHover={{ scale: 1.2, x: 5 }}
           whileTap={{ scale: 0.9 }}
         >
@@ -45,7 +45,7 @@ const ContentSlider = ({ slides }) => {
 
       {/* Content and Image Container */}
       <motion.div 
-        className="overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-950/50 to-black/50 backdrop-blur-lg border border-emerald-500/30 shadow-2xl"
+        className="overflow-hidden rounded-2xl bg-gradient-to-br from-white/90 to-[#eef9f2]/90 backdrop-blur-lg border border-[#cfe9db] shadow-[0_20px_60px_-20px_rgba(47,125,91,0.25)]"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -69,7 +69,7 @@ const ContentSlider = ({ slides }) => {
                 transition={{ duration: 0.5 }}
               >
                 <motion.div 
-                  className="absolute inset-0 bg-emerald-600/10"
+                  className="absolute inset-0 bg-[#b7e4c7]/30"
                   animate={{ opacity: [0.1, 0, 0.1] }}
                   transition={{ duration: 3, repeat: Infinity }}
                 />
@@ -90,16 +90,16 @@ const ContentSlider = ({ slides }) => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                  <div className="text-emerald-600 font-medium text-lg">
+                  <div className="text-[#3f8f6b] font-medium text-lg">
                     {slides[currentIndex].subtitle}
                   </div>
-                  <h2 className="text-4xl font-bold bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">
+                  <h2 className="text-4xl font-bold bg-gradient-to-r from-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent">
                     {slides[currentIndex].title}
                   </h2>
                 </motion.div>
 
                 <motion.div 
-                  className="prose text-gray-600 leading-relaxed"
+                  className="prose text-[#4a6b5c] leading-relaxed"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -120,8 +120,8 @@ const ContentSlider = ({ slides }) => {
             onClick={() => setCurrentIndex(index)}
             className={`transition-all duration-300 h-3 rounded-full ${
               index === currentIndex
-                ? 'w-12 bg-emerald-600'
-                : 'w-3 bg-emerald-200 hover:bg-emerald-300'
+                ? 'w-12 bg-[#35845f]'
+                : 'w-3 bg-[#cfe9db] hover:bg-[#b7e4c7]'
             }`}
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
@@ -142,7 +142,7 @@ const About = () => {
         <div className="space-y-4">
           <h5>🌿 Debug.green(whoAmI)</h5>
           <p><span>
-          Just your friendly neighborhood code whisperer who believes the best hex color is</span> <span className='text-green-900 font-semibold'  >#00FF00 </span>(and all its gorgeous variants). If my life were a CSS file, everything would have a 
+          Just your friendly neighborhood code whisperer who believes the best hex color is</span> <span className='text-[#2f7d5b] font-semibold'  >#00FF00 </span>(and all its gorgeous variants). If my life were a CSS file, everything would have a 
           <p className='font-semibold'>background-color: green;</p>
        
           </p>
@@ -209,17 +209,17 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="relative min-h-screen bg-gradient-to-b from-black via-slate-900 to-black pt-8 pb-20 overflow-hidden">
+    <section id="about" className="relative min-h-screen bg-gradient-to-b from-[#eef9f2] via-[#e6f6ed] to-[#eef9f2] pt-8 pb-20 overflow-hidden">
       
       {/* Background Decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div 
-          className="absolute top-40 -right-20 w-72 h-72 bg-emerald-600/10 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"
+          className="absolute top-40 -right-20 w-72 h-72 bg-[#b7e4c7] rounded-full filter blur-3xl opacity-40 animate-blob"
           animate={{ x: [0, 100, 0], y: [0, 50, 0] }}
           transition={{ duration: 10, repeat: Infinity }}
         />
         <motion.div 
-          className="absolute -bottom-20 left-40 w-72 h-72 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"
+          className="absolute -bottom-20 left-40 w-72 h-72 bg-[#cdeedd] rounded-full filter blur-3xl opacity-50 animate-blob animation-delay-4000"
           animate={{ x: [0, -100, 0], y: [0, -50, 0] }}
           transition={{ duration: 10, repeat: Infinity, delay: 2 }}
         />

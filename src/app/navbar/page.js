@@ -38,7 +38,7 @@ const NavBar = () => {
 
   return (
     <motion.nav 
-      className="bg-black/80 backdrop-blur-md fixed w-full top-0 left-0 z-50 border-b border-emerald-500/20"
+      className="bg-white/70 backdrop-blur-md fixed w-full top-0 left-0 z-50 border-b border-[#d3ecdd]"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
@@ -51,7 +51,7 @@ const NavBar = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <a href="/" className="text-white font-bold text-2xl bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent hover:from-emerald-500 hover:to-green-500 transition-all">
+            <a href="/" className="font-bold text-2xl bg-gradient-to-r from-[#2f7d5b] to-[#3f8f6b] bg-clip-text text-transparent hover:from-[#256a4c] hover:to-[#2f7d5b] transition-all">
               Prashamsa
             </a>
           </motion.div>
@@ -68,7 +68,7 @@ const NavBar = () => {
                 <motion.a
                   key={item.title}
                   href={item.href}
-                  className="text-gray-300 px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:text-emerald-400 hover:bg-emerald-500/10"
+                  className="text-[#3f5f50] px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:text-[#256a4c] hover:bg-[#e3f5ea]"
                   variants={itemVariants}
                   whileHover={{ 
                     scale: 1.05,
@@ -85,9 +85,10 @@ const NavBar = () => {
           <div className="md:hidden flex items-center">
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-white hover:bg-white/20 focus:outline-none transition-colors duration-200"
+              className="inline-flex items-center justify-center p-2 rounded-md text-[#1f3d30] hover:bg-[#e3f5ea] focus:outline-none transition-colors duration-200"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
+              aria-label="Toggle navigation menu"
             >
               {isOpen ? (
                 <X className="h-6 w-6" />
@@ -101,7 +102,7 @@ const NavBar = () => {
 
       {/* Mobile menu */}
       <motion.div 
-        className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-emerald-700/95 backdrop-blur-md`}
+        className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-white/95 backdrop-blur-md border-b border-[#d3ecdd]`}
         initial={{ opacity: 0, height: 0 }}
         animate={{ opacity: isOpen ? 1 : 0, height: isOpen ? 'auto' : 0 }}
         transition={{ duration: 0.3 }}
@@ -111,7 +112,7 @@ const NavBar = () => {
             <motion.a
               key={item.title}
               href={item.href}
-              className="text-white hover:bg-white/20 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+              className="text-[#1f3d30] hover:bg-[#e3f5ea] block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
               onClick={() => setIsOpen(false)}
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: isOpen ? 1 : 0, x: isOpen ? 0 : -20 }}
