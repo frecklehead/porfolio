@@ -1,7 +1,12 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { MatchaCup } from './MascotProps'
 import PixelMascotSvg from './PixelMascotSvg'
 
-export default function PixelMascot() {
+interface PixelMascotProps {
+  dressFilter?: string
+}
+
+export default function PixelMascot({ dressFilter }: PixelMascotProps) {
   const prefersReduced = useReducedMotion()
 
   return (
@@ -27,24 +32,22 @@ export default function PixelMascot() {
       whileHover={prefersReduced ? undefined : { scale: 1.04, rotate: -2 }}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
     >
-      {!prefersReduced && (
-        <>
-          <motion.span
-            aria-hidden="true"
-            className="absolute top-2 right-8 h-3 w-3 bg-[#2d6a4f] border border-[#111e16]"
-            animate={{ y: [0, -6, 0], opacity: [0.55, 1, 0.55] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          />
-          <motion.span
-            aria-hidden="true"
-            className="absolute bottom-8 left-2 h-2.5 w-2.5 bg-[#9fd8ae] border border-[#111e16]"
-            animate={{ y: [0, 6, 0], opacity: [0.6, 1, 0.6] }}
-            transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-          />
-        </>
-      )}
+      <MatchaCup className="hero-prop absolute bottom-3 right-1 w-10 sm:w-12" />
 
-      <PixelMascotSvg className="h-full w-full drop-shadow-[6px_6px_0_#111e16]" />
+      <span aria-hidden="true" className="hero-sparkle hero-sparkle-one">
+        ✦
+      </span>
+      <span aria-hidden="true" className="hero-sparkle hero-sparkle-two">
+        ✧
+      </span>
+      <span aria-hidden="true" className="hero-sparkle hero-sparkle-three">
+        ✦
+      </span>
+
+      <PixelMascotSvg
+        className="relative h-full w-full drop-shadow-[6px_6px_0_#111e16]"
+        dressFilter={dressFilter}
+      />
     </motion.div>
   )
 }

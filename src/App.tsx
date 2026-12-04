@@ -254,7 +254,7 @@ export default function App() {
               </div>
 
               <div className="relative">
-                <PixelMascot />
+                <PixelMascot dressFilter={look.dressFilter} />
               </div>
             </div>
 
@@ -714,7 +714,7 @@ export default function App() {
         </div>
       </footer>
 
-      <Mascot line={activeLine} spin={spin} look={look} onSay={say} />
+      <Mascot line={activeLine} spin={spin} look={look} scene={scene} onSay={say} />
     </div>
   )
 }

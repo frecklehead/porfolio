@@ -116,8 +116,115 @@
   }
 }
 
+@keyframes mascot-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-5px);
+  }
+}
+
+@keyframes mascot-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mascot-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes mascot-prop-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes mascot-pop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.16);
+  }
+}
+
 .mascot-wrap {
   transform-origin: 50% 100%;
+}
+
+.mascot-dress {
+  transition: filter 0.25s ease;
+}
+
+.mascot-sparkle,
+.hero-sparkle {
+  position: absolute;
+  z-index: 3;
+  color: #729c7b;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 1px 1px 0 #f5faf6;
+}
+
+.mascot-sparkle-one {
+  top: 8%;
+  left: -8%;
+  font-size: 18px;
+}
+.mascot-sparkle-two {
+  top: 46%;
+  right: -9%;
+  font-size: 14px;
+}
+.hero-sparkle-one {
+  top: 10%;
+  left: 1%;
+  font-size: 26px;
+}
+.hero-sparkle-two {
+  top: 42%;
+  right: 0%;
+  font-size: 20px;
+}
+.hero-sparkle-three {
+  bottom: 16%;
+  left: 5%;
+  font-size: 16px;
+}
+
+.mascot-prop,
+.hero-prop {
+  pointer-events: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 0 rgb(17 30 22 / 12%));
+}
+
+.hero-prop {
+  position: absolute;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -126,6 +233,34 @@
   }
   .mascot-spin {
     animation: mascot-spin 0.85s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .mascot-sway {
+    animation: mascot-sway 800ms ease-in-out infinite alternate;
+  }
+  .mascot-bubble {
+    animation: mascot-bubble-in 420ms steps(5, end) both;
+  }
+  .mascot-sparkle-one {
+    animation: mascot-twinkle 2s steps(2, end) infinite;
+  }
+  .mascot-sparkle-two {
+    animation: mascot-twinkle 1.7s steps(2, end) infinite reverse;
+  }
+  .hero-sparkle-one {
+    animation: mascot-twinkle 2.2s steps(2, end) infinite;
+  }
+  .hero-sparkle-two {
+    animation: mascot-twinkle 1.8s steps(2, end) infinite reverse;
+  }
+  .hero-sparkle-three {
+    animation: mascot-twinkle 2.6s steps(2, end) infinite;
+  }
+  .mascot-prop-bob,
+  .hero-prop {
+    animation: mascot-prop-bob 2.6s ease-in-out infinite;
+  }
+  .mascot-prop-pop {
+    animation: mascot-pop 1.2s ease-in-out infinite;
   }
 }
 
