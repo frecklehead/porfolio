@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import PixelMascotSvg from './PixelMascotSvg'
 
 export interface MascotLook {
   name: string
@@ -64,18 +65,10 @@ export default function Mascot({ line, spin, look, onSay }: MascotProps) {
         {line}
       </div>
       <div
-        className="w-[84px] h-[84px] sm:w-[104px] sm:h-[104px] rounded-full overflow-hidden border-[3px] border-[#111e16] p-1 shadow-[4px_4px_0_#111e16]"
+        className="w-[88px] h-[88px] sm:w-[108px] sm:h-[108px] rounded-full overflow-hidden border-[3px] border-[#111e16] p-1 shadow-[4px_4px_0_#111e16]"
         style={{ backgroundColor: look.top }}
       >
-        <div className="w-full h-full rounded-full overflow-hidden border border-[#111e16]">
-          <img
-            src="/images/pixel-mascot-exact.png"
-            alt=""
-            draggable={false}
-            className="w-full h-full object-contain"
-            style={{ imageRendering: 'pixelated' }}
-          />
-        </div>
+        <PixelMascotSvg className="h-full w-full" />
       </div>
     </div>
   )
