@@ -1,27 +1,39 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-pastel-canvas: #f5faf6;
-  --color-pastel-green: #cdebd4;
-  --color-pastel-mint: #ddf2e2;
-  --color-pastel-meadow: #9fd8ae;
-  --color-pastel-sage: #b8d5bf;
-  --color-forest: #2d6a4f;
-  --color-ink: #111e16;
-  --color-ink-muted: #3d5546;
+  --color-lime: #c1e600;
+  --color-ink: #14120f;
+  --color-maroon: #3d0716;
+  --color-gold: #fcc653;
+  --color-cream: #fff4db;
+  --color-paper: #fffbee;
+  --color-pink: #ffb3d2;
+  --color-pink-hot: #ff66c4;
+  --color-forest: #00573f;
+  --color-berry: #4f060c;
+  --color-lav: #e9e4fb;
+  --color-coral: #f7a58c;
+  --color-sun: #ffd23f;
+  --color-butter: #fdeba3;
+  --color-oxblood: #5b1a2b;
+  --color-red-deep: #a8101a;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #f5faf6;
-    color: #111e16;
+    background-color: #fff4db;
+    color: #14120f;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -31,18 +43,39 @@
   }
 
   ::selection {
-    background-color: #2d6a4f;
-    color: #f5faf6;
+    background-color: #3d0716;
+    color: #c1e600;
   }
 
   :focus-visible {
-    outline: 3px solid #2d6a4f;
+    outline: 3px solid #3d0716;
     outline-offset: 3px;
   }
 
   button {
     cursor: pointer;
   }
+}
+
+.font-oswald {
+  font-family: "Oswald", sans-serif;
+}
+
+.font-young {
+  font-family: "Young Serif", serif;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", serif;
+}
+
+.font-wide {
+  font-family: "Archivo", sans-serif;
+  font-stretch: 125%;
+}
+
+.font-code {
+  font-family: "Space Mono", monospace;
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {
@@ -57,11 +90,75 @@
   white-space: nowrap !important;
 }
 
-.hero-shadow {
-  text-shadow:
-    0 5px 0 rgba(17, 30, 22, 0.08),
-    0 10px 0 rgba(17, 30, 22, 0.05),
-    0 16px 0 rgba(17, 30, 22, 0.03);
+@keyframes ticker-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: ticker-slide 28s linear infinite;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+
+.ink-shadow {
+  box-shadow: 9px 9px 0 #14120f;
+}
+
+.ink-shadow-sm {
+  box-shadow: 5px 5px 0 #14120f;
+}
+
+.card-lift {
+  transition:
+    translate 180ms cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.card-lift:hover {
+  translate: 0 -8px;
+  box-shadow: 0 14px 0 rgb(20 18 15 / 18%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .caret-blink {
+    animation: none;
+  }
+  .card-lift:hover {
+    translate: none;
+    box-shadow: none;
+  }
 }
 
 .phone-frame {
@@ -181,12 +278,12 @@
 .hero-sparkle {
   position: absolute;
   z-index: 3;
-  color: #729c7b;
+  color: #00573f;
   font-family: var(--font-mono);
   font-weight: 800;
   line-height: 1;
   pointer-events: none;
-  text-shadow: 1px 1px 0 #f5faf6;
+  text-shadow: 1px 1px 0 #fffbee;
 }
 
 .mascot-sparkle-one {
@@ -264,21 +361,7 @@
   }
 }
 
-.card-lift {
-  transition:
-    transform 0.18s cubic-bezier(0.3, 1.6, 0.5, 1),
-    background-color 0.18s ease,
-    border-color 0.18s ease;
-}
-
-.card-lift:hover {
-  transform: translateY(-4px) rotate(-0.75deg);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .card-lift:hover {
-    transform: none;
-  }
   .animate-pop {
     animation: none;
   }

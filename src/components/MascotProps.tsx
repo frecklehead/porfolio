@@ -2,7 +2,7 @@ interface PropProps {
   className?: string
 }
 
-export function MatchaCup({ className = "" }: PropProps) {
+export function MatchaCup({ className = '' }: PropProps) {
   return (
     <svg
       className={className}
@@ -21,7 +21,7 @@ export function MatchaCup({ className = "" }: PropProps) {
   )
 }
 
-export function PixelLaptop({ className = "" }: PropProps) {
+export function PixelLaptop({ className = '' }: PropProps) {
   return (
     <svg
       className={className}
@@ -40,7 +40,7 @@ export function PixelLaptop({ className = "" }: PropProps) {
   )
 }
 
-export function PixelHeart({ className = "" }: PropProps) {
+export function PixelHeart({ className = '' }: PropProps) {
   return (
     <span className={className} aria-hidden="true">
       ♥
@@ -48,7 +48,7 @@ export function PixelHeart({ className = "" }: PropProps) {
   )
 }
 
-export function PixelThought({ className = "" }: PropProps) {
+export function PixelThought({ className = '' }: PropProps) {
   return (
     <span className={className} aria-hidden="true">
       ?
