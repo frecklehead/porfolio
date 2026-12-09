@@ -37,7 +37,7 @@ export const ARTWORKS: ArtworkItem[] = [
   },
   {
     id: "art-03",
-    title: "Canvas 01 — Add your painting",
+    title: "Canvas 01 · Add your painting",
     medium: "Acrylic on canvas",
     year: "2026",
     type: "image",
@@ -82,7 +82,7 @@ export const ARTWORKS: ArtworkItem[] = [
   },
   {
     id: "art-08",
-    title: "Canvas 02 — Add your art",
+    title: "Canvas 02 · Add your art",
     medium: "Watercolor",
     year: "2026",
     type: "image",
@@ -118,7 +118,7 @@ export const ARTWORKS: ArtworkItem[] = [
   },
   {
     id: "art-12",
-    title: "Canvas 03 — Add your art",
+    title: "Canvas 03 · Add your art",
     medium: "Oil pastel",
     year: "2026",
     type: "image",

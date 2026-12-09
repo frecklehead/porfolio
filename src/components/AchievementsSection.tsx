@@ -120,7 +120,7 @@ export default function AchievementsSection() {
             <span className="text-xs font-mono uppercase tracking-[0.18em] text-sage-300">
               Education, Fellowships &amp; Industry
             </span>
-            <span className="text-xs font-mono text-sage-400">2022 — 2026</span>
+            <span className="text-xs font-mono text-sage-400">2022 · 2026</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

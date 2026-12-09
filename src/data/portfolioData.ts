@@ -88,7 +88,7 @@ export const PROFILE = {
   leetcode: "https://www.leetcode.com/frecklehead",
   twitter: "https://twitter.com/aryal_prashamsa",
   heroSummary:
-    "Final-year Electronics & Communication Engineering student at Pulchowk Campus. I build and evaluate AI systems: network-security ML, retrieval-augmented learning tools, and real-time pose understanding — alongside full-stack web products.",
+    "Final-year Electronics & Communication Engineering student at Pulchowk Campus. I build and evaluate AI systems: network-security ML, retrieval-augmented learning tools, and real-time pose understanding · alongside full-stack web products.",
 };
 
 export const PROJECTS: Project[] = [
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "rakshya-kawach",
-    title: "Rakshya-Kawach — AI for Women’s Safety",
+    title: "Rakshya-Kawach · AI for Women’s Safety",
     description:
       "PoseNet pose estimation plus LSTM motion recognition give real-time self-defense feedback, visualised in 3D with Three.js. Includes SOS alerts, live location tracking and an NLP therapist chatbot.",
     explanation:
@@ -161,7 +161,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "esewa-wwf",
-    title: "eSewa × WWF Hackathon — Real-Time AI System",
+    title: "eSewa × WWF Hackathon · Real-Time AI System",
     description:
       "Built a real-time AI system for eSewa in a hackathon: a cross-platform Flutter app backed by a containerized Python service, shipped over a single weekend.",
     explanation:
@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "prepify",
-    title: "Prepify — AI Interview Coach",
+    title: "Prepify · AI Interview Coach",
     description:
       "Gemini-powered interview coach with speech, sentiment and voice-tone feedback. It generates role-specific questions from a job description and scores each answer instantly.",
     explanation:
@@ -243,7 +243,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "eclipses",
-    title: "Eclipses — 3D Interactive Astronomy App",
+    title: "Eclipses · 3D Interactive Astronomy App",
     description:
       "A Three.js web app with interactive 3D animations explaining eclipses for young learners, where I engineered the frontend experience and custom flipbook animation system.",
     category: "Full-Stack",
@@ -261,6 +261,16 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://x.com/aryal_prashamsa/status/1808559331392245829",
     schematicType: "recommender",
     tags: ["Streamlit", "Recommendation System", "Data Science", "Python"],
+  },
+  {
+    id: "phone-base",
+    title: "Phone Base · A Small Utility for Everyday Life",
+    description:
+      "A mobile-first product experiment shaped around quick actions, clear information, and the tiny details that make a useful tool feel calm to use.",
+    category: "Full-Stack",
+    badge: "Mobile Product",
+    metric: "Designed for real people",
+    tags: ["React", "Mobile UX", "TypeScript", "Product Design"],
   },
 ];
 
@@ -320,7 +330,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: "locus-2025",
     category: "Competitions",
-    title: "Winner — Locus Hack-a-Week 2025",
+    title: "Winner · Locus Hack-a-Week 2025",
     description:
       "First place for LabSathi, an AI-powered virtual laboratory that brings guided science experiments to rural students.",
     date: "2025",
@@ -331,7 +341,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     category: "Research",
     title: "Paper Accepted at 10Con",
     description:
-      "“Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM” — a controller-level detector that also blocks the attacker inline.",
+      "“Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM” · a controller-level detector that also blocks the attacker inline.",
     date: "2026",
     highlight: "Peer-Reviewed Publication",
   },
@@ -382,7 +392,7 @@ export const VOLUNTEERING: VolunteeringRole[] = [
     duration: "2022 – Present",
     location: "Remote",
     description:
-      "Contributing to open-source repositories across web and Python ecosystems — shipping bug fixes, feature enhancements, and documentation improvements.",
+      "Contributing to open-source repositories across web and Python ecosystems · shipping bug fixes, feature enhancements, and documentation improvements.",
     impact: "15+ repositories contributed",
     link: "https://github.com/frecklehead",
   },
@@ -409,6 +419,16 @@ export const CREDENTIALS = [
     org: "APNIC Academy",
     detail: "Asia Pacific network & routing systems",
   },
+  {
+    role: "Student Ambassador",
+    org: "Technology Community",
+    detail: "Representing student builders through events and outreach",
+  },
+  {
+    role: "AWS Certified Solutions Architect – Associate",
+    org: "Amazon Web Services",
+    detail: "Cloud architecture, security, and resilient systems",
+  },
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -416,7 +436,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "understanding-transformers",
     title: "Understanding Transformers: Attention, Positional Encoding & Multi-Head Mechanics",
     excerpt:
-      "Breaking down “Attention Is All You Need” step by step — why parallel token processing replaced recurrence, how sinusoidal positional vectors preserve word order, and implementing Multi-Head Attention in PyTorch.",
+      "Breaking down “Attention Is All You Need” step by step · why parallel token processing replaced recurrence, how sinusoidal positional vectors preserve word order, and implementing Multi-Head Attention in PyTorch.",
     link: "https://medium.com/@prashamsaaryal/understanding-transformers-d52b4a68abec",
     pubDate: "Jan 2, 2026",
     readTime: "7 min read",
@@ -440,7 +460,7 @@ export const BLOG_POSTS: BlogPost[] = [
     id: "learning-ml-foundations",
     title: "Field Notes on Machine Learning: Data Collection, Kaggle Pipelines & Standardization",
     excerpt:
-      "Documenting early ML foundations — automating dataset ingestion via the Kaggle API, imputing missing values, and standardizing feature distributions in Python.",
+      "Documenting early ML foundations · automating dataset ingestion via the Kaggle API, imputing missing values, and standardizing feature distributions in Python.",
     link: "https://medium.com/@prashamsaaryal/well-i-have-learning-machine-learning-these-days-77fbcccc937e",
     pubDate: "May 24, 2024",
     readTime: "4 min read",
@@ -460,7 +480,7 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     imageCaption: "Prashamsa Aryal · Kathmandu, Nepal",
     isCircularPortrait: true,
     paragraphs: [
-      "I'm Prashamsa — a final-year Electronics & Communication Engineering student at Pulchowk Campus who builds and evaluates AI systems.",
+      "I'm Prashamsa · a final-year Electronics & Communication Engineering student at Pulchowk Campus who builds and evaluates AI systems.",
       "My work sits between machine learning and full-stack engineering: network-security ML, retrieval-augmented learning tools, and real-time pose understanding.",
       "I'm currently Chairperson of IEEE WIE Pulchowk, a Locus Hack-a-Week winner, and a 10Con-accepted researcher. I still believe the best hex colour is #00FF00.",
     ],
@@ -478,7 +498,7 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     image: "/images/o.jpeg",
     imageCaption: "From full-stack apps to inline SDN attack mitigation",
     paragraphs: [
-      "I started in web development — weather apps and e-commerce storefronts — then got pulled into machine learning by a question I couldn't shake: how do you know when a network is lying to you?",
+      "I started in web development · weather apps and e-commerce storefronts · then got pulled into machine learning by a question I couldn't shake: how do you know when a network is lying to you?",
       "That became my research focus: a CNN+LSTM detector for man-in-the-middle attacks in software-defined networks, accepted at 10Con. Around the same time, LabSathi won Locus Hack-a-Week 2025, and I've been building AI tools with real users since.",
       "I've also interned for six months as a full-stack developer at Saubhagya Group, and completed Samsung Innovation Campus (Python & AI) and APNIC Academy's Asia Pacific Internet Engineering programme.",
       "These days I oscillate between research notebooks, Django and Next.js codebases, and far too many terminal tabs.",
@@ -498,7 +518,7 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     imageCaption: "High-altitude trail exploration in Nepal",
     paragraphs: [
       "When I'm not wrestling with model weights or packet flows, you'll find me wandering mountain trails across Nepal.",
-      "A lifelong generalist off the clock — bouncing between basketball courts and impromptu karaoke sessions, curious about everything and energized by good company.",
+      "A lifelong generalist off the clock · bouncing between basketball courts and impromptu karaoke sessions, curious about everything and energized by good company.",
       "While shipping resilient code is at the core of what I do, stepping outdoors keeps my perspective sharp and grounded.",
     ],
     highlights: [
@@ -515,7 +535,7 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     image: "/images/v.jpeg",
     imageCaption: "Building inspectable, accessible AI systems",
     paragraphs: [
-      "I want to build AI systems that are useful, inspectable, and accessible — especially for students and communities who are usually the last to receive new learning and safety tools.",
+      "I want to build AI systems that are useful, inspectable, and accessible · especially for students and communities who are usually the last to receive new learning and safety tools.",
       "That means continuing research in network security and applied ML, shipping full-stack products people genuinely rely on, and mentoring the next generation of women in engineering through IEEE WIE.",
     ],
     highlights: [

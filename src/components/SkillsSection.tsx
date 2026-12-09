@@ -90,7 +90,7 @@ export default function SkillsSection() {
                       href="#projects"
                       className="px-2.5 py-1 rounded-md bg-pine-900 border border-sage-400/25 text-[11px] font-mono text-sage-100 hover:border-celadon transition-colors truncate max-w-[170px]"
                     >
-                      {proj.shortTitle ?? proj.title.split('–')[0].split('—')[0].trim()}
+                      {proj.shortTitle ?? proj.title.split('–')[0].split(', ')[0].trim()}
                     </a>
                   ))}
                   {matchingProjects.length > 4 && (
