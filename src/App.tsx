@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -99,54 +99,60 @@ const SOCIAL_LINKS = [
   { label: "X / Twitter", href: PROFILE.twitter },
 ];
 
-function PortfolioLoader({ onReady }: { onReady: () => void }) {
+function PortfolioLoader({
+  contentRef,
+  route,
+  onReady,
+}: {
+  contentRef: RefObject<HTMLDivElement | null>;
+  route: "/" | "/my-art";
+  onReady: () => void;
+}) {
   const [progress, setProgress] = useState(0);
+  const [slow, setSlow] = useState(false);
 
   useEffect(() => {
-    const assets = window.location.pathname === "/my-art"
-      ? ["/images/whoami.png", "/videos/built-by-her-poster.jpg"]
-      : ["/videos/hero-portrait.mp4"];
-    const started = performance.now();
-    const revealTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950;
-    let settled = 0;
-    let settleTimer: number | undefined;
-    const finish = () => {
-      settled += 1;
-      setProgress(Math.round((settled / assets.length) * 100));
-      if (settled === assets.length) {
-        settleTimer = window.setTimeout(onReady, Math.max(0, revealTime - (performance.now() - started)));
-      }
-    };
-
-    const timeout = window.setTimeout(() => {
+    const assets = contentRef.current?.querySelectorAll<HTMLImageElement | HTMLVideoElement>(
+      "img[src], video[src]",
+    );
+    if (!assets?.length) {
       onReady();
-    }, 4200);
-    const cleanups = assets.map((src) => {
-      const isVideo = src.endsWith(".mp4");
-      const asset = isVideo ? document.createElement("video") : new Image();
-      const readyEvent = isVideo ? "loadeddata" : "load";
-      asset.addEventListener(readyEvent, finish, { once: true });
-      asset.addEventListener("error", finish, { once: true });
-      if (isVideo) {
-        (asset as HTMLVideoElement).preload = "auto";
-        asset.src = src;
-      } else {
-        (asset as HTMLImageElement).src = src;
-      }
-      return () => {
-        asset.removeEventListener(readyEvent, finish);
-        asset.removeEventListener("error", finish);
+      return;
+    }
+
+    const pending = new Set(assets);
+    const listeners = new AbortController();
+    const slowTimer = window.setTimeout(() => setSlow(true), 8000);
+
+    for (const asset of assets) {
+      const finish = () => {
+        if (listeners.signal.aborted || !pending.delete(asset)) return;
+        setProgress(Math.floor(((assets.length - pending.size) / assets.length) * 100));
+        if (pending.size === 0) {
+          window.clearTimeout(slowTimer);
+          onReady();
+        }
       };
-    });
+
+      if (asset instanceof HTMLImageElement) {
+        void asset.decode().then(finish, finish);
+      } else if (asset.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA || asset.error) {
+        finish();
+      } else {
+        const options = { once: true, signal: listeners.signal };
+        asset.addEventListener("canplay", finish, options);
+        asset.addEventListener("error", finish, options);
+      }
+    }
+
     return () => {
-      window.clearTimeout(timeout);
-      window.clearTimeout(settleTimer);
-      cleanups.forEach((cleanup) => cleanup());
+      window.clearTimeout(slowTimer);
+      listeners.abort();
     };
-  }, [onReady]);
+  }, [contentRef, onReady, route]);
 
   return (
-    <div className="portfolio-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div className="portfolio-loader">
       <div className="studio-intro">
         <p className="font-code text-xs uppercase tracking-widest">Kathmandu, Nepal</p>
         <h1 className="studio-name">Prashamsa<br />Aryal</h1>
@@ -163,8 +169,24 @@ function PortfolioLoader({ onReady }: { onReady: () => void }) {
             <path pathLength="1" stroke="#fffbee" strokeWidth="3" d="M25 246 C90 225 425 21 466 50 S128 245 153 261" />
           </g>
         </svg>
-        <div className="loader-progress"><span style={{ width: `${progress}%` }} /></div>
-        <div className="loader-meta"><span>{window.location.pathname === "/my-art" ? "Opening sketchbook" : "Opening portfolio"}</span><span>{progress}%</span></div>
+        <div
+          className="loader-progress"
+          role="progressbar"
+          aria-label={route === "/my-art" ? "Loading sketchbook media" : "Loading portfolio media"}
+          aria-valuenow={progress}
+        >
+          <span style={{ width: `${progress}%` }} />
+        </div>
+        <div className="loader-meta"><span>{route === "/my-art" ? "Opening sketchbook" : "Opening portfolio"}</span><span>{progress}%</span></div>
+        {slow && progress < 100 && (
+          <button
+            type="button"
+            onClick={onReady}
+            className="mt-4 min-h-11 cursor-pointer rounded-full border border-current px-4 text-sm font-bold"
+          >
+            Continue while media loads
+          </button>
+        )}
       </div>
     </div>
   );
@@ -175,8 +197,8 @@ function findProject(id: string) {
 }
 
 export default function App() {
+  const contentRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const timerRef = useRef<number | null>(null);
 
   const [scene, setScene] = useState("hero");
@@ -267,21 +289,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const startVideo = () => {
-      void video.play().catch(() => {
-        // Autoplay can be blocked by browser policy; the poster stays visible.
-      });
-    };
-
-    startVideo();
-    video.addEventListener("canplay", startVideo, { once: true });
-    return () => video.removeEventListener("canplay", startVideo);
-  }, []);
-
-  useEffect(() => {
     const dialog = videoDialogRef.current;
     if (!dialog) return;
     if (activeVideo) {
@@ -292,24 +299,28 @@ export default function App() {
   }, [activeVideo]);
 
   useEffect(() => {
-    if (route !== "/") return;
+    if (loading || route !== "/") return;
     const root = rootRef.current;
     if (!root) return;
 
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncReducedMotion = (prefersReduced: boolean) => {
-      if (!prefersReduced) return;
-      for (const el of root.querySelectorAll<HTMLVideoElement>("video[autoplay]")) {
-        el.removeAttribute("autoplay");
-        el.pause();
+    const videos = root.querySelectorAll<HTMLVideoElement>("video[loop]");
+    const syncPlayback = () => {
+      for (const video of videos) {
+        if (query.matches) {
+          video.pause();
+        } else {
+          void video.play().catch(() => {
+            // The browser may block autoplay. The video can still show its preview.
+          });
+        }
       }
     };
 
-    syncReducedMotion(query.matches);
-    const onChange = (event: MediaQueryListEvent) => syncReducedMotion(event.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
+    syncPlayback();
+    query.addEventListener("change", syncPlayback);
+    return () => query.removeEventListener("change", syncPlayback);
+  }, [loading, route]);
 
   useEffect(() => {
     const dialog = videoDialogRef.current;
@@ -322,7 +333,7 @@ export default function App() {
   }, [activeVideo]);
 
   useEffect(() => {
-    if (route !== "/") return;
+    if (loading || route !== "/") return;
     const root = rootRef.current;
     if (!root) return;
 
@@ -447,8 +458,8 @@ export default function App() {
 
   return (
     <>
-    {loading ? <PortfolioLoader onReady={startIntroSwipe} /> :
-      route === "/my-art" ? <MyArtPage onBack={() => navigateWithBrush("/")} /> : (
+    <div ref={contentRef} inert={loading}>
+    {route === "/my-art" ? <MyArtPage onBack={() => navigateWithBrush("/")} /> : (
     <div
       ref={rootRef}
       className="min-h-screen overflow-x-clip bg-cream font-sans text-ink selection:bg-maroon selection:text-lime"
@@ -520,12 +531,11 @@ export default function App() {
           >
             <div className="relative">
               <video
-                ref={videoRef}
                 width={1584}
                 height={1122}
                 className="aspect-[1584/1122] h-auto w-full bg-transparent object-contain"
                 src="/videos/hero-portrait.mp4"
-                autoPlay
+                poster="/videos/hero-portrait-poster.webp"
                 muted
                 loop
                 playsInline
@@ -814,12 +824,10 @@ export default function App() {
                 src="/videos/wins.mp4"
                 width={1584}
                 height={1122}
-                autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
-                {...({ loading: "lazy" } as Record<string, string>)}
+                preload="auto"
                 aria-hidden="true"
                 className="aspect-[1584/1122] w-48 shrink-0 object-contain sm:w-60"
               />
@@ -925,7 +933,6 @@ export default function App() {
                   <img
                     src={frame.src}
                     alt={frame.alt}
-                    loading="lazy"
                     className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-10 text-xs font-bold text-cream">
@@ -958,12 +965,10 @@ export default function App() {
                       src={SKILL_VIDEOS[domain.id]}
                       width={792}
                       height={1122}
-                      autoPlay
                       loop
                       muted
                       playsInline
-                      preload="metadata"
-                      {...({ loading: "lazy" } as Record<string, string>)}
+                      preload="auto"
                       aria-hidden="true"
                       className="block h-auto w-full object-cover"
                     />
@@ -1093,7 +1098,6 @@ export default function App() {
             alt=""
             width={415}
             height={224}
-            loading="lazy"
             className="absolute -left-12 -top-4 w-52 sm:-left-4 sm:top-0 sm:w-72 lg:left-0 lg:w-96"
           />
           <img
@@ -1105,7 +1109,6 @@ export default function App() {
             alt=""
             width={95}
             height={116}
-            loading="lazy"
             className="absolute left-[22%] top-4 hidden w-20 sm:block sm:w-28 lg:left-[24%] lg:w-32"
           />
           <img
@@ -1117,7 +1120,6 @@ export default function App() {
             alt=""
             width={169}
             height={132}
-            loading="lazy"
             className="absolute -left-8 top-[38%] w-32 sm:left-0 sm:w-44 lg:left-6 lg:w-52"
           />
           <img
@@ -1129,7 +1131,6 @@ export default function App() {
             alt=""
             width={263}
             height={311}
-            loading="lazy"
             className="absolute bottom-[8%] -left-6 w-36 sm:left-2 sm:w-48 lg:left-[6%] lg:w-60"
           />
           <img
@@ -1141,7 +1142,6 @@ export default function App() {
             alt=""
             width={262}
             height={262}
-            loading="lazy"
             className="absolute -bottom-8 left-[14%] w-40 sm:left-[18%] sm:w-56 lg:left-[20%] lg:w-64"
           />
           <img
@@ -1153,7 +1153,6 @@ export default function App() {
             alt=""
             width={251}
             height={240}
-            loading="lazy"
             className="absolute -right-8 -top-6 w-44 sm:right-2 sm:-top-2 sm:w-60 lg:right-[8%] lg:w-72"
           />
           <img
@@ -1165,7 +1164,6 @@ export default function App() {
             alt=""
             width={93}
             height={115}
-            loading="lazy"
             className="absolute right-0 top-[36%] w-24 sm:right-6 sm:w-32 lg:right-[11%] lg:w-36"
           />
           <img
@@ -1177,7 +1175,6 @@ export default function App() {
             alt=""
             width={95}
             height={116}
-            loading="lazy"
             className="absolute bottom-4 right-[12%] hidden w-24 sm:block sm:w-28 lg:right-[16%] lg:w-32"
           />
         </div>
@@ -1186,12 +1183,10 @@ export default function App() {
             src="/videos/artist.mp4"
             width={1920}
             height={1080}
-            autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
-            {...({ loading: "lazy" } as Record<string, string>)}
+            preload="auto"
             aria-hidden="true"
             className="aspect-video w-44 shrink-0 object-contain sm:w-56"
           />
@@ -1289,6 +1284,8 @@ export default function App() {
         )}
       </dialog>
     </div>)}
+    </div>
+    {loading && <PortfolioLoader contentRef={contentRef} route={route} onReady={startIntroSwipe} />}
     <PaintBrushTransition active={brushActive} onCovered={handleBrushCovered} onComplete={handleBrushComplete} />
     </>
   );

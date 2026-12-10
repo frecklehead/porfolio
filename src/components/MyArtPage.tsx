@@ -86,20 +86,18 @@ export default function MyArtPage({ onBack }: MyArtPageProps) {
               >
                 <div className={`relative w-full overflow-hidden ${ASPECT_CLASSES[item.aspect]}`}>
                   {item.src ? (
-                    item.type === "video" ? (
+                    item.type === "video" && !item.poster ? (
                       <video
                         src={item.src}
-                        poster={item.poster}
                         muted
                         playsInline
-                        preload="metadata"
+                        preload="auto"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     ) : (
                       <img
-                        src={item.src}
+                        src={item.type === "video" ? item.poster : item.src}
                         alt={item.title}
-                        loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     )
