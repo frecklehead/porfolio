@@ -1,2 +1,4 @@
 # AgentPlat packages this default favicon directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
+# Small, deployable image derivatives must be readable in plain Git checkouts.
+previews/*.webp -filter -diff -merge -text

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Play, X } from "lucide-react";
+import { previewImage } from "../data/mediaPreviews";
 import { ARTWORKS, type ArtworkItem } from "../data/artworks";
 
 type MyArtPageProps = {
@@ -32,14 +33,18 @@ export default function MyArtPage({ onBack, ready }: MyArtPageProps) {
     <div className="min-h-screen bg-paper text-ink selection:bg-maroon selection:text-lime">
       <div className="mx-auto max-w-[1360px] px-5 pb-14 pt-6 sm:px-10 sm:pb-24 sm:pt-12">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3 sm:mb-10">
-          <button
-            type="button"
-            onClick={onBack}
+          <a
+            href="/"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              onBack();
+            }}
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to portfolio
-          </button>
+          </a>
 
           <span className="font-code text-[11px] uppercase tracking-[0.14em] text-ink/55">
             {ARTWORKS.length} pieces
@@ -78,7 +83,7 @@ export default function MyArtPage({ onBack, ready }: MyArtPageProps) {
 
         <main id="art-gallery">
           <div className="columns-2 gap-4 sm:columns-3 sm:gap-5 lg:columns-4">
-            {ARTWORKS.map((item) => (
+            {ARTWORKS.map((item, index) => (
               <button
                 key={item.id}
                 type="button"
@@ -89,16 +94,15 @@ export default function MyArtPage({ onBack, ready }: MyArtPageProps) {
                 <div className={`relative w-full overflow-hidden ${ASPECT_CLASSES[item.aspect]}`}>
                   {item.src ? (
                     item.type === "video" && !item.poster ? (
-                      <video
-                        src={item.src}
-                        muted
-                        playsInline
-                        preload="auto"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
+                      <video src={item.src} preload="none" muted playsInline
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                     ) : (
                       <img
-                        src={item.type === "video" ? item.poster : item.src}
+                        data-opening-preview={index === 0 ? "" : undefined}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : "auto"}
+                        decoding="async"
+                        src={item.poster ?? previewImage(item.src)}
                         alt={item.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />

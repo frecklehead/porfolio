@@ -1,24 +1,62 @@
 import { useEffect, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
 
 const NAME = ["Prashamsa", "Aryal"];
 const FULL_NAME = NAME.join(" ");
 
 export default function HeroName({ ready }: { ready: boolean }) {
   const [letters, setLetters] = useState(0);
-  const [replay, setReplay] = useState(0);
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = title.current;
+    if (!heading) return;
+    const release = () => heading.removeAttribute("data-reserve-name");
+    // Restore intrinsic sizing as soon as the actual heading face is available.
+    void document.fonts.load('600 1em Oswald', FULL_NAME).then(release, release);
+  }, []);
+
   const audio = useRef<AudioContext | null>(null);
+  const stopAudio = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof AudioContext === "undefined") {
+      return;
+    }
+
+    const startAudio = () => {
+      try {
+        audio.current ??= new AudioContext();
+        if (audio.current.state === "suspended") void audio.current.resume().catch(() => {});
+      } catch {
+        // The name can still animate when the browser disallows audio.
+      }
+    };
+
+    const listeners = new AbortController();
+    const options = { capture: true, signal: listeners.signal };
+    startAudio();
+    window.addEventListener("pointerup", startAudio, options);
+    window.addEventListener("keydown", startAudio, options);
+
+    const cleanup = () => {
+      listeners.abort();
+      if (audio.current) void audio.current.close().catch(() => {});
+      audio.current = null;
+      stopAudio.current = null;
+    };
+    stopAudio.current = cleanup;
+    return cleanup;
+  }, []);
 
   useEffect(() => {
     if (!ready) return;
 
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches && replay === 0) {
+    if (reducedMotion.matches) {
       setLetters(FULL_NAME.length);
       return;
     }
 
-    const context = replay > 0 ? audio.current : null;
+    const context = audio.current;
     const click = context?.createBuffer(1, Math.round(context.sampleRate * 0.055), context.sampleRate);
     if (click) {
       const samples = click.getChannelData(0);
@@ -29,13 +67,12 @@ export default function HeroName({ ready }: { ready: boolean }) {
 
     let typed = 0;
     let timer = 0;
-    if (!reducedMotion.matches) setLetters(0);
 
     const typeNext = () => {
       typed += 1;
-      if (!reducedMotion.matches) setLetters(typed);
+      setLetters(typed);
 
-      if (context?.state === "running" && click && FULL_NAME[typed - 1] !== " ") {
+      if (!reducedMotion.matches && context?.state === "running" && click && FULL_NAME[typed - 1] !== " ") {
         const key = context.createBufferSource();
         const tone = context.createBiquadFilter();
         const volume = context.createGain();
@@ -48,32 +85,19 @@ export default function HeroName({ ready }: { ready: boolean }) {
       }
 
       if (typed < FULL_NAME.length) {
-        timer = window.setTimeout(typeNext, FULL_NAME[typed - 1] === " " ? 145 : 82);
+        timer = window.setTimeout(typeNext, FULL_NAME[typed - 1] === " " ? 170 : 95);
+      } else {
+        timer = window.setTimeout(() => stopAudio.current?.(), 120);
       }
     };
 
-    timer = window.setTimeout(typeNext, replay ? 60 : 420);
+    timer = window.setTimeout(typeNext, 40);
     return () => window.clearTimeout(timer);
-  }, [ready, replay]);
-
-  useEffect(() => () => {
-    if (audio.current) void audio.current.close().catch(() => {});
-    audio.current = null;
-  }, []);
-
-  const replayWithSound = async () => {
-    try {
-      audio.current ??= new AudioContext();
-      await audio.current.resume();
-    } catch {
-      // The visual replay is available when audio is unavailable.
-    }
-    setReplay((count) => count + 1);
-  };
+  }, [ready]);
 
   return (
     <div data-hero-rise className="min-w-0">
-      <h1 className="flex flex-wrap items-baseline gap-x-[0.22em] font-oswald text-[clamp(2.55rem,10vw,4.6rem)] font-semibold uppercase leading-[0.98] tracking-[-0.025em] md:text-[clamp(3.4rem,7vw,6.75rem)]">
+      <h1 ref={title} data-reserve-name="" className="flex flex-wrap items-baseline gap-x-[0.22em] font-oswald text-[clamp(2.55rem,10vw,4.6rem)] font-semibold uppercase leading-[0.98] tracking-[-0.025em] md:text-[clamp(3.4rem,7vw,6.75rem)]">
         <span className="sr-only">{FULL_NAME}</span>
         {NAME.map((word, index) => {
           const start = index === 0 ? 0 : NAME[0].length + 1;
@@ -82,7 +106,7 @@ export default function HeroName({ ready }: { ready: boolean }) {
           return (
             <span key={word} aria-hidden="true" className="relative inline-grid whitespace-nowrap">
               <span className="invisible col-start-1 row-start-1 motion-reduce:visible">{word}</span>
-              <span className="col-start-1 row-start-1 motion-reduce:hidden">
+              <span className="col-start-1 row-start-1 motion-reduce:hidden" data-typed-word>
                 {word.slice(0, count)}
                 {active && <span className="hero-type-caret" />}
               </span>
@@ -90,14 +114,6 @@ export default function HeroName({ ready }: { ready: boolean }) {
           );
         })}
       </h1>
-      <button
-        type="button"
-        onClick={() => void replayWithSound()}
-        className="mt-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink/45 px-3.5 text-xs font-bold text-ink transition-colors hover:bg-ink hover:text-lime"
-      >
-        <Volume2 className="h-4 w-4" aria-hidden="true" />
-        Replay with sound
-      </button>
     </div>
   );
 }

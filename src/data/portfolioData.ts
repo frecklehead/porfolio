@@ -398,6 +398,21 @@ export const VOLUNTEERING: VolunteeringRole[] = [
   },
 ];
 
+export const OPEN_SOURCE_CONTRIBUTIONS = [
+  {
+    repository: "mealie-recipes/mealie",
+    description: "Fixed the cookbook editor so it sorts cookbooks by their saved positions.",
+    number: 9398,
+    url: "https://github.com/mealie-recipes/mealie/pull/9398",
+  },
+  {
+    repository: "mozilla/neqo",
+    description: "Made datagram sizes non-zero by type in Mozilla’s Rust QUIC transport. Zero-length datagrams now return an error instead of panicking.",
+    number: 4480,
+    url: "https://github.com/mozilla/neqo/pull/4480",
+  },
+];
+
 export const CREDENTIALS = [
   {
     role: "Full-Stack Developer Intern",

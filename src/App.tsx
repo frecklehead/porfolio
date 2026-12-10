@@ -4,13 +4,18 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  GitPullRequest,
   Mail,
   Play,
   X,
 } from "lucide-react";
+import { motion as timing, motionStyle, pointerMotion, revealGroups } from "./motion/portfolioMotion";
+import { previewImage } from "./data/mediaPreviews";
+import { origin, pages, pageSchema } from "./seo";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroName from "./components/HeroName";
+import PortfolioAbout from "./components/PortfolioAbout";
 import Mascot, { MASCOT_LOOKS, type MascotLook } from "./components/Mascot";
 import MyArtPage from "./components/MyArtPage";
 import PaintBrushTransition from "./components/PaintBrushTransition";
@@ -19,6 +24,7 @@ import {
   ACHIEVEMENTS,
   BLOG_POSTS,
   CREDENTIALS,
+  OPEN_SOURCE_CONTRIBUTIONS,
   PROFILE,
   PROJECTS,
   SKILL_DOMAINS,
@@ -116,42 +122,28 @@ function PortfolioLoader({
   const [slow, setSlow] = useState(false);
 
   useEffect(() => {
-    const assets = contentRef.current?.querySelectorAll<HTMLImageElement | HTMLVideoElement>(
-      "img[src], video[src]",
-    );
-    if (!assets?.length) {
+    const image = contentRef.current?.querySelector<HTMLImageElement>("img[data-opening-preview]");
+    if (!image || image.complete) {
       onReady();
       return;
     }
-
-    const pending = new Set(assets);
     const listeners = new AbortController();
-    const slowTimer = window.setTimeout(() => setSlow(true), 8000);
-
-    for (const asset of assets) {
-      const finish = () => {
-        if (listeners.signal.aborted || !pending.delete(asset)) return;
-        setProgress(Math.floor(((assets.length - pending.size) / assets.length) * 100));
-        if (pending.size === 0) {
-          window.clearTimeout(slowTimer);
-          onReady();
-        }
-      };
-
-      if (asset instanceof HTMLImageElement) {
-        void asset.decode().then(finish, finish);
-      } else if (asset.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA || asset.error) {
-        finish();
-      } else {
-        const options = { once: true, signal: listeners.signal };
-        asset.addEventListener("canplay", finish, options);
-        asset.addEventListener("error", finish, options);
-      }
-    }
-
-    return () => {
-      window.clearTimeout(slowTimer);
+    const finish = () => {
+      if (listeners.signal.aborted) return;
       listeners.abort();
+      window.clearTimeout(slowTimer);
+      window.clearTimeout(deadline);
+      setProgress(100);
+      onReady();
+    };
+    const slowTimer = window.setTimeout(() => setSlow(true), 300);
+    const deadline = window.setTimeout(finish, 600);
+    image.addEventListener("load", finish, { signal: listeners.signal });
+    image.addEventListener("error", finish, { signal: listeners.signal });
+    return () => {
+      listeners.abort();
+      window.clearTimeout(slowTimer);
+      window.clearTimeout(deadline);
     };
   }, [contentRef, onReady, route, wide]);
 
@@ -179,7 +171,7 @@ function PortfolioLoader({
           aria-label={route === "/my-art" ? "Loading sketchbook media" : "Loading portfolio media"}
           aria-valuenow={progress}
         >
-          <span style={{ width: `${progress}%` }} />
+          <span style={{ transform: `scaleX(${progress / 100})` }} />
         </div>
         <div className="loader-meta"><span>{route === "/my-art" ? "Opening sketchbook" : "Opening portfolio"}</span><span>{progress}%</span></div>
         {slow && progress < 100 && (
@@ -200,7 +192,10 @@ function findProject(id: string) {
   return PROJECTS.find((project) => project.id === id);
 }
 
-export default function App() {
+export default function App({ initialRoute = "/", initialWide = false }: {
+  initialRoute?: "/" | "/my-art";
+  initialWide?: boolean;
+} = {}) {
   const contentRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | null>(null);
@@ -212,15 +207,13 @@ export default function App() {
   const [dressOpen, setDressOpen] = useState(false);
   const [look, setLook] = useState<MascotLook>(MASCOT_LOOKS[0]);
   const [copied, setCopied] = useState(false);
-  const [route, setRoute] = useState<"/" | "/my-art">(() =>
-    typeof window !== "undefined" && window.location.pathname === "/my-art" ? "/my-art" : "/",
-  );
+  const [route, setRoute] = useState<"/" | "/my-art">(initialRoute);
   const [pendingRoute, setPendingRoute] = useState<"/" | "/my-art" | null>(null);
   const [brushActive, setBrushActive] = useState(false);
   const startIntroSwipe = useCallback(() => setBrushActive(true), []);
   const [activeVideo, setActiveVideo] = useState<{ title: string; videoId: string } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE_LAYOUT).matches);
+  const [wide, setWide] = useState(initialWide);
   const rail = useRef<HTMLDivElement>(null);
   function slide(direction: number) {
     const track = rail.current;
@@ -240,9 +233,19 @@ export default function App() {
     const onPopState = () => {
       setRoute(window.location.pathname === "/my-art" ? "/my-art" : "/");
     };
+    onPopState();
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  useEffect(() => {
+    if (window.location.pathname !== route) return;
+    document.title = pages[route].title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", pages[route].description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", origin + route);
+    const schema = document.getElementById("page-schema");
+    if (schema) schema.textContent = JSON.stringify(pageSchema(route));
+  }, [route]);
 
   const navigateWithBrush = (target: "/" | "/my-art") => {
     if (brushActive || route === target) return;
@@ -312,27 +315,57 @@ export default function App() {
   }, [activeVideo]);
 
   useEffect(() => {
+    if (loading || route !== "/" || !rail.current) return;
+    const threshold = 0.24;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio >= threshold) {
+          target.setAttribute("data-project-visible", "");
+          observer.unobserve(target);
+        }
+      }
+    }, { threshold });
+
+    for (const card of rail.current.children) observer.observe(card);
+    return () => observer.disconnect();
+  }, [loading, route]);
+
+  useEffect(() => {
     if (loading || route !== "/") return;
     const root = rootRef.current;
     if (!root) return;
 
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const videos = root.querySelectorAll<HTMLVideoElement>("video[loop]");
+    const visible = new Set<HTMLVideoElement>();
     const syncPlayback = () => {
-      for (const video of videos) {
-        if (query.matches) {
-          video.pause();
-        } else {
-          void video.play().catch(() => {
-            // The browser may block autoplay. The video can still show its preview.
-          });
+      for (const video of visible) {
+        if (query.matches || document.hidden) video.pause();
+        else {
+          if (!video.hasAttribute("src") && video.dataset.src) video.src = video.dataset.src;
+          void video.play().catch(() => {});
         }
       }
     };
-
-    syncPlayback();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) visible.add(video);
+        else {
+          visible.delete(video);
+          video.pause();
+        }
+      }
+      syncPlayback();
+    });
+    root.querySelectorAll("video[loop]").forEach(video => observer.observe(video));
     query.addEventListener("change", syncPlayback);
-    return () => query.removeEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", syncPlayback);
+    return () => {
+      observer.disconnect();
+      visible.forEach(video => video.pause());
+      query.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", syncPlayback);
+    };
   }, [loading, route, wide]);
 
   useEffect(() => {
@@ -356,19 +389,19 @@ export default function App() {
         y: 30,
         opacity: 0,
         duration: 0.9,
-        stagger: 0.08,
-        ease: "power3.out",
+        stagger: timing.stagger,
+        ease: timing.ease,
         delay: 0.1,
       });
 
-      if (wide) {
+      if (wide && matchMedia("(pointer: fine)").matches) {
         gsap.from("[data-hero-media]", {
           y: 24,
           opacity: 0,
           scale: 0.96,
           rotate: -1.5,
           duration: 1.05,
-          ease: "power3.out",
+          ease: timing.ease,
         });
 
         gsap.to("[data-hero-media]", {
@@ -383,63 +416,14 @@ export default function App() {
         });
       }
 
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-        gsap.from(element, {
-          y: 18,
-          opacity: 0.5,
-          duration: 0.55,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-stagger] > *, [data-row-spotlight]").forEach((item) => {
-        gsap.from(item, {
-          y: 12,
-          opacity: 0.55,
-          duration: 0.5,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: item,
-            start: "top 91%",
-            once: true,
-          },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-row-spotlight]").forEach((row) => {
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top 58%",
-          end: "bottom 58%",
-          toggleClass: "row-in-view",
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-art-supply]").forEach((item) => {
-        const fromX = Number(item.dataset.fromX ?? 0);
-        const fromY = Number(item.dataset.fromY ?? 0);
-        const fromRotate = Number(item.dataset.rotate ?? 0);
-
-        gsap.from(item, {
-          x: fromX,
-          y: fromY,
-          rotation: fromRotate,
-          scale: 0.82,
-          opacity: 0,
-          duration: 1.05,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "#art-footer",
-            start: "top 82%",
-            once: true,
-          },
-        });
-      });
+      const rows = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.classList.toggle("row-in-view", entry.isIntersecting);
+      }, { rootMargin: "-57% 0px -41% 0px" });
+      root.querySelectorAll("[data-row-spotlight]").forEach(row => rows.observe(row));
+      return () => {
+        rows.disconnect();
+        root.querySelectorAll(".row-in-view").forEach(row => row.classList.remove("row-in-view"));
+      };
     });
 
     const refresh = () => ScrollTrigger.refresh();
@@ -450,6 +434,56 @@ export default function App() {
       motion.revert();
     };
   }, [route, loading, wide]);
+
+  useEffect(() => {
+    const root = contentRef.current;
+    if (!root || loading) return;
+    const media = gsap.matchMedia(root);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const stopReveals = revealGroups(root);
+      const nav = root.querySelector<HTMLElement>("nav");
+      if (nav) {
+        gsap.from(nav.querySelectorAll("a"), {
+          y: -10, opacity: 0.4, duration: timing.duration, stagger: timing.stagger,
+          ease: timing.ease, clearProps: "transform,opacity",
+        });
+        ScrollTrigger.create({
+          trigger: nav, start: "top top", end: "bottom top",
+          onUpdate: self => gsap.to(nav, {
+            yPercent: self.direction > 0 && !nav.matches(":focus-within") ? -100 : 0,
+            duration: timing.hover, overwrite: true,
+          }),
+          onLeaveBack: () => gsap.set(nav, { yPercent: 0 }),
+        });
+      }
+      const line = root.querySelector("[data-timeline-line]");
+      if (line) gsap.fromTo(line, { scaleY: 0 }, {
+        scaleY: 1, ease: "none",
+        scrollTrigger: { trigger: line.parentElement, start: "top 85%", end: "bottom 55%", scrub: true },
+      });
+      return stopReveals;
+    });
+    media.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => pointerMotion(root));
+    return () => media.revert();
+  }, [loading, route, wide]);
+
+  useEffect(() => {
+    const nav = rootRef.current?.querySelector("nav");
+    if (!nav || loading) return;
+    const active = nav.querySelector<HTMLElement>('[aria-current="location"]');
+    const place = () => {
+      nav.style.setProperty("--active-opacity", active ? "1" : "0");
+      if (!active) return;
+      nav.style.setProperty("--active-x", active.offsetLeft + active.offsetWidth * 0.23 + "px");
+      nav.style.setProperty("--active-y", active.offsetTop + active.offsetHeight - 7 + "px");
+      nav.style.setProperty("--active-scale", String(active.offsetWidth * 0.54));
+    };
+    const observer = new ResizeObserver(place);
+    observer.observe(nav);
+    for (const link of nav.querySelectorAll("a")) observer.observe(link);
+    place();
+    return () => observer.disconnect();
+  }, [scene, loading, route]);
 
   const lines = SCENE_LINES[scene] ?? SCENE_LINES.hero;
   const activeLine = tempLine ?? lines[lineIdx % lines.length];
@@ -477,11 +511,11 @@ export default function App() {
 
   const currentRole = CREDENTIALS[0];
   const sdnProject = findProject("sdn-mitm-detector");
-  const about = ABOUT_CHAPTERS[0];
 
   return (
     <>
-    <div ref={contentRef} inert={loading}>
+    <div ref={contentRef} inert={loading} style={motionStyle}>
+    {!loading && <span aria-hidden="true" className="page-scroll-progress" />}
     {route === "/my-art" ? <MyArtPage ready={!loading} onBack={() => navigateWithBrush("/")} /> : (
     <div
       ref={rootRef}
@@ -501,45 +535,53 @@ export default function App() {
       >
         <nav
           aria-label="Primary"
+          onFocus={(event) => gsap.set(event.currentTarget, { yPercent: 0, overwrite: true })}
           className="mx-auto grid max-w-[1120px] grid-cols-4 items-center gap-x-1 text-center text-sm font-bold md:flex md:flex-wrap md:justify-end md:gap-x-7 md:gap-y-2 md:text-[15px]"
         >
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
+            aria-current={scene === "hero" ? "location" : undefined}
             href="#home"
           >
             Home
           </a>
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
+            aria-current={scene === "about" ? "location" : undefined}
             href="#about"
           >
             About
           </a>
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
+            aria-current={scene === "work" ? "location" : undefined}
             href="#work"
           >
             Work
           </a>
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
+            aria-current={scene === "projects" ? "location" : undefined}
             href="#projects"
           >
             Projects
           </a>
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
+            aria-current={scene === "skills" ? "location" : undefined}
             href="#skills"
           >
             Skills
           </a>
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
+            aria-current={scene === "writing" ? "location" : undefined}
             href="#writing"
           >
             Writing
           </a>
           <a
+            aria-current={scene === "contact" ? "location" : undefined}
             href="#contact"
             className="col-span-2 min-h-11 rounded-full bg-ink px-3 py-3 text-cream transition-transform hover:-translate-y-0.5 md:px-5"
           >
@@ -557,12 +599,12 @@ export default function App() {
                 width={1584}
                 height={1122}
                 className="aspect-[1584/1122] h-auto w-full bg-transparent object-contain"
-                src="/videos/hero-portrait.mp4"
+                data-src="/videos/hero-portrait.mp4"
                 poster="/videos/hero-portrait-poster.webp"
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload="none"
                 aria-label="Hero animation by Prashamsa Aryal"
               />
             </div>
@@ -576,7 +618,7 @@ export default function App() {
               {PROFILE.status} · {PROFILE.location}
             </span>
 
-            <HeroName ready={!loading} />
+            <HeroName ready={!loading && !brushActive} />
 
             <div
               data-hero-rise
@@ -627,57 +669,7 @@ export default function App() {
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <section
-          id="about"
-          data-scene="about"
-          className="scroll-mt-6 bg-gold px-5 py-12 md:px-8 md:py-24"
-        >
-          <div className="mx-auto flex max-w-[1120px] flex-col gap-6 md:gap-10">
-            <div data-reveal>
-              <h2 className="font-wide text-[clamp(52px,7vw,84px)] font-black leading-none text-red-deep">
-                About
-              </h2>
-            </div>
-
-            <div className="grid items-start gap-8 md:grid-cols-[minmax(180px,30%)_1fr] lg:gap-16">
-              {wide && <div
-                data-reveal
-                className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[24px] bg-paper"
-              >
-                <img
-                  src="/images/whoami.png"
-                  alt="Prashamsa Aryal"
-                  width={360}
-                  height={450}
-                  className="aspect-square w-full rounded-full object-cover"
-                />
-              </div>}
-
-              <div data-reveal className="max-w-[640px]">
-                <div data-stagger className="space-y-4 text-[17px] leading-relaxed sm:text-[20px]">
-                  {about.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-
-                <div className="mt-8 grid gap-2 sm:grid-cols-2">
-                  {CREDENTIALS.map((credential) => (
-                    <div
-                      key={credential.role}
-                      className="rounded-2xl border-2 border-ink/20 bg-white/35 px-4 py-3"
-                    >
-                      <p className="font-code text-[10px] font-bold uppercase tracking-[0.12em] text-red-deep/80">
-                        {credential.org}
-                      </p>
-                      <p className="mt-1 text-sm font-bold">{credential.role}</p>
-                      <p className="mt-0.5 text-xs leading-snug text-ink/70">{credential.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PortfolioAbout wide={wide} onOpenArt={() => navigateWithBrush("/my-art")} />
 
         <section
           id="work"
@@ -707,8 +699,8 @@ export default function App() {
 
             <div className="mt-10 grid items-center gap-10 md:grid-cols-[290px_1fr] lg:grid-cols-[340px_1fr] lg:gap-16">
               {wide && <div data-reveal className="mx-auto w-full max-w-[330px]">
-                <img
-                  src="/images/IMG_2578.JPG"
+                <img loading="lazy" decoding="async"
+                  src="/previews/trail.webp"
                   alt="Prashamsa Aryal"
                   width={330}
                   height={330}
@@ -717,7 +709,8 @@ export default function App() {
                 />
               </div>}
 
-              <div className="min-w-0 border-t border-ink/20">
+              <div className="relative min-w-0 border-t border-ink/20">
+                <span data-timeline-line aria-hidden="true" />
                 {[
                   {
                     title: "Saubhagya Group",
@@ -777,8 +770,8 @@ export default function App() {
                     <span className="font-code text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">{String(projectIndex + 1).padStart(2, "0")} · {project.category}</span>
                     {project.badge && <span className="rounded-full bg-lime/70 px-2.5 py-1 text-[10px] font-bold text-ink">{project.badge}</span>}
                   </div>
-                  <div className="mt-6 max-w-[620px] sm:mt-10">
-                    <h3 className={`font-editorial leading-[.98] ${"text-3xl sm:text-4xl"}`}>{project.shortTitle ?? project.title.split(/\s+[–]\s+/)[0]}</h3>
+                  <div className="project-copy mt-6 max-w-[620px] sm:mt-10">
+                    <h3 className="font-editorial text-3xl leading-[.98] sm:text-4xl">{project.shortTitle ?? project.title.split(/\s+[–]\s+/)[0]}</h3>
                     <p className="mt-4 max-w-[560px] text-[14px] leading-[1.65] text-ink/72">{project.description}</p>
                   </div>
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
@@ -790,6 +783,26 @@ export default function App() {
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="mt-10 border-t border-forest/25 pt-6 md:mt-14">
+              <h3 data-reveal className="font-editorial text-3xl tracking-tight md:text-4xl">Open source contributions</h3>
+              <div data-stagger className="mt-4 grid gap-3 md:grid-cols-2">
+                {OPEN_SOURCE_CONTRIBUTIONS.map(({ repository, description, number, url }) => (
+                  <a
+                    key={repository}
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1.5 rounded-2xl border border-forest/20 bg-[#e8eedb] p-4 transition-colors hover:border-forest/50 hover:bg-[#dde8ce] md:p-5"
+                  >
+                    <GitPullRequest className="mt-0.5 h-5 w-5 text-forest" aria-hidden="true" />
+                    <span className="break-words text-base font-bold">{repository}</span>
+                    <ArrowUpRight className="h-4 w-4 text-forest transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                    <span className="col-start-2 col-end-4 text-sm leading-relaxed text-ink/80">{description}</span>
+                    <span className="col-start-2 col-end-4 mt-1 font-code text-xs font-bold text-forest">Merged #{number}</span>
+                  </a>
+                ))}
+              </div>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/12 pt-6">
               <span className="font-code text-[10px] font-bold uppercase tracking-[0.14em] text-ink/50">More experiments in the archive</span>
@@ -834,13 +847,13 @@ export default function App() {
               </h2>
 
               {wide && <video
-                src="/videos/wins.mp4"
+                data-src="/videos/wins.mp4" poster="/previews/wins.webp"
                 width={1584}
                 height={1122}
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="none"
                 aria-hidden="true"
                 className="aspect-[1584/1122] w-48 shrink-0 object-contain sm:w-60"
               />}
@@ -943,8 +956,8 @@ export default function App() {
                   key={frame.label}
                   className={`group relative overflow-hidden rounded-2xl ${frame.color}`}
                 >
-                  <img
-                    src={frame.src}
+                  <img loading="lazy" decoding="async"
+                    src={previewImage(frame.src)}
                     alt={frame.alt}
                     className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105 md:aspect-[3/4]"
                   />
@@ -975,13 +988,14 @@ export default function App() {
                 <div key={domain.id} className="text-center">
                   {wide && <div className="mx-auto mb-5 w-36 overflow-hidden rounded-[24px] bg-white sm:w-40">
                     <video
-                      src={SKILL_VIDEOS[domain.id]}
+                      data-src={SKILL_VIDEOS[domain.id]}
+                      poster={SKILL_VIDEOS[domain.id].replace("/videos/skills/", "/previews/").replace(".mp4", ".webp")}
                       width={792}
                       height={1122}
                       loop
                       muted
                       playsInline
-                      preload="auto"
+                      preload="none"
                       aria-hidden="true"
                       className="block h-auto w-full object-cover"
                     />
@@ -1103,7 +1117,7 @@ export default function App() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 mx-auto max-w-[1360px] select-none"
         >
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="-180"
             data-from-y="-140"
@@ -1114,7 +1128,7 @@ export default function App() {
             height={224}
             className="absolute -left-12 -top-4 w-52 sm:-left-4 sm:top-0 sm:w-72 lg:left-0 lg:w-96"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="-60"
             data-from-y="-170"
@@ -1125,7 +1139,7 @@ export default function App() {
             height={116}
             className="absolute left-[22%] top-4 hidden w-20 sm:block sm:w-28 lg:left-[24%] lg:w-32"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="-210"
             data-from-y="0"
@@ -1136,7 +1150,7 @@ export default function App() {
             height={132}
             className="absolute -left-8 top-[38%] w-32 sm:left-0 sm:w-44 lg:left-6 lg:w-52"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="-180"
             data-from-y="150"
@@ -1147,7 +1161,7 @@ export default function App() {
             height={311}
             className="absolute bottom-[8%] -left-6 w-36 sm:left-2 sm:w-48 lg:left-[6%] lg:w-60"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="-70"
             data-from-y="180"
@@ -1158,7 +1172,7 @@ export default function App() {
             height={262}
             className="absolute -bottom-8 left-[14%] w-40 sm:left-[18%] sm:w-56 lg:left-[20%] lg:w-64"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="180"
             data-from-y="-140"
@@ -1169,7 +1183,7 @@ export default function App() {
             height={240}
             className="absolute -right-8 -top-6 w-44 sm:right-2 sm:-top-2 sm:w-60 lg:right-[8%] lg:w-72"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="200"
             data-from-y="15"
@@ -1180,7 +1194,7 @@ export default function App() {
             height={115}
             className="absolute right-0 top-[36%] w-24 sm:right-6 sm:w-32 lg:right-[11%] lg:w-36"
           />
-          <img
+          <img loading="lazy" decoding="async"
             data-art-supply
             data-from-x="160"
             data-from-y="150"
@@ -1194,13 +1208,13 @@ export default function App() {
         </div>}
         <div className="studio-footer">
           {wide && <video
-            src="/videos/artist.mp4"
+            data-src="/videos/artist.mp4" poster="/previews/artist.webp"
             width={1920}
             height={1080}
             loop
             muted
             playsInline
-            preload="auto"
+            preload="none"
             aria-hidden="true"
             className="aspect-video w-44 shrink-0 object-contain sm:w-56"
           />}
@@ -1300,7 +1314,7 @@ export default function App() {
     </div>)}
     </div>
     {loading && <PortfolioLoader contentRef={contentRef} route={route} wide={wide} onReady={startIntroSwipe} />}
-    <PaintBrushTransition active={brushActive} onCovered={handleBrushCovered} onComplete={handleBrushComplete} />
+    <PaintBrushTransition compact={!wide} active={brushActive} onCovered={handleBrushCovered} onComplete={handleBrushComplete} />
     </>
   );
 }

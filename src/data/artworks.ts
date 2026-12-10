@@ -96,6 +96,7 @@ export const ARTWORKS: ArtworkItem[] = [
     year: "2026",
     type: "video",
     src: "/videos/skills/frontend.mp4",
+    poster: "/previews/frontend.webp",
     aspect: "landscape",
   },
   {
@@ -114,6 +115,7 @@ export const ARTWORKS: ArtworkItem[] = [
     year: "2026",
     type: "video",
     src: "/videos/skills/ai-ml.mp4",
+    poster: "/previews/ai-ml.webp",
     aspect: "tall",
   },
   {
