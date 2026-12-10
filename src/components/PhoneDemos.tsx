@@ -159,7 +159,7 @@ export function PoseDemo() {
     {
       label: 'Wrist Release',
       confidence: '94% match',
-      feedback: 'Pivot toward thumb gap — clean break.',
+      feedback: 'Pivot toward thumb gap · clean break.',
       armY: 32,
     },
     {

@@ -39,7 +39,7 @@ export default function Navigation({ activeSection }: NavigationProps) {
         <a
           href="#home"
           className="group relative flex h-10 w-10 items-center justify-center rounded-xl bg-pine-900 text-sage-100 font-display font-bold text-sm tracking-tight shadow-sm transition-transform duration-200 hover:scale-105"
-          title="Prashamsa Aryal — Home"
+          title="Prashamsa Aryal · Home"
         >
           <span>PA</span>
           <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-moss-600 ring-2 ring-sage-300" />

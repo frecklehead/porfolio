@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Copy,
   Mail,
   Play,
@@ -24,13 +22,12 @@ import {
   PROJECTS,
   SKILL_DOMAINS,
   VOLUNTEERING,
-  type Project,
 } from "./data/portfolioData";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const SCENE_LINES: Record<string, string[]> = {
-  hero: ["Hi, I'm Pra. That's me in the video.", "Scroll down — there is a lot to see."],
+  hero: ["Hi, I'm Pra. That's me in the video.", "Scroll down · there is a lot to see."],
   about: ["The human behind the terminal.", "Still loyal to #00FF00."],
   work: ["I show up for the community.", "IEEE WIE, open source, and lots of workshops."],
   projects: ["These are my favourite builds.", "Tap through to GitHub or a demo video."],
@@ -55,44 +52,6 @@ const SCENE_LINES: Record<string, string[]> = {
   "sambridha-kisan": ["Crop advice for farmers.", "Django, ML, and market price tracking."],
   more: ["Plenty more where those came from."],
 };
-
-type ProjectColumn =
-  | { kind: "single"; project: Project }
-  | { kind: "pair"; items: Project[] };
-
-const SMALL_BOX_COLORS = [
-  "bg-coral text-ink",
-  "bg-gold text-ink",
-  "bg-pink text-ink",
-  "bg-lime text-ink",
-  "bg-lav text-ink",
-  "bg-butter text-ink",
-];
-
-function buildProjectColumns(projects: Project[]): ProjectColumn[] {
-  const withVideo = projects.filter((p) => Boolean(p.videoId));
-  const withoutVideo = projects.filter((p) => !p.videoId && p.id !== "sdn-mitm-detector");
-
-  const pairs: ProjectColumn[] = [];
-  for (let i = 0; i < withoutVideo.length; i += 2) {
-    pairs.push({ kind: "pair", items: withoutVideo.slice(i, i + 2) });
-  }
-
-  const columns: ProjectColumn[] = [];
-  let pairIdx = 0;
-  withVideo.forEach((project, idx) => {
-    columns.push({ kind: "single", project });
-    if ((idx + 1) % 2 === 0 && pairIdx < pairs.length) {
-      columns.push(pairs[pairIdx++]);
-    }
-  });
-  while (pairIdx < pairs.length) {
-    columns.push(pairs[pairIdx++]);
-  }
-  return columns;
-}
-
-const PROJECT_COLUMNS = buildProjectColumns(PROJECTS);
 
 const SKILL_ORDER = ["ai-ml", "languages", "frontend", "backend", "databases", "systems"] as const;
 
@@ -140,6 +99,77 @@ const SOCIAL_LINKS = [
   { label: "X / Twitter", href: PROFILE.twitter },
 ];
 
+function PortfolioLoader({ onReady }: { onReady: () => void }) {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const assets = window.location.pathname === "/my-art"
+      ? ["/images/whoami.png", "/videos/built-by-her-poster.jpg"]
+      : ["/videos/hero-portrait.mp4"];
+    const started = performance.now();
+    const revealTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950;
+    let settled = 0;
+    let settleTimer: number | undefined;
+    const finish = () => {
+      settled += 1;
+      setProgress(Math.round((settled / assets.length) * 100));
+      if (settled === assets.length) {
+        settleTimer = window.setTimeout(onReady, Math.max(0, revealTime - (performance.now() - started)));
+      }
+    };
+
+    const timeout = window.setTimeout(() => {
+      onReady();
+    }, 4200);
+    const cleanups = assets.map((src) => {
+      const isVideo = src.endsWith(".mp4");
+      const asset = isVideo ? document.createElement("video") : new Image();
+      const readyEvent = isVideo ? "loadeddata" : "load";
+      asset.addEventListener(readyEvent, finish, { once: true });
+      asset.addEventListener("error", finish, { once: true });
+      if (isVideo) {
+        (asset as HTMLVideoElement).preload = "auto";
+        asset.src = src;
+      } else {
+        (asset as HTMLImageElement).src = src;
+      }
+      return () => {
+        asset.removeEventListener(readyEvent, finish);
+        asset.removeEventListener("error", finish);
+      };
+    });
+    return () => {
+      window.clearTimeout(timeout);
+      window.clearTimeout(settleTimer);
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, [onReady]);
+
+  return (
+    <div className="portfolio-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+      <div className="studio-intro">
+        <p className="font-code text-xs uppercase tracking-widest">Kathmandu, Nepal</p>
+        <h1 className="studio-name">Prashamsa<br />Aryal</h1>
+        <svg className="studio-strokes" viewBox="0 0 540 340" aria-hidden="true">
+          <defs>
+            <filter id="pigment-edge" x="-8%" y="-10%" width="116%" height="120%">
+              <feTurbulence baseFrequency=".018 .12" numOctaves="2" seed="5" result="grain" />
+              <feDisplacementMap in="SourceGraphic" in2="grain" scale="9" />
+            </filter>
+          </defs>
+          <g fill="none" filter="url(#pigment-edge)">
+            <path pathLength="1" stroke="#c2f000" strokeWidth="52" d="M18 242 C75 232 434 14 472 46 S123 243 151 264 Q173 279 424 175" />
+            <path pathLength="1" stroke="#efa18a" strokeWidth="15" d="M156 286 Q227 288 474 178" />
+            <path pathLength="1" stroke="#fffbee" strokeWidth="3" d="M25 246 C90 225 425 21 466 50 S128 245 153 261" />
+          </g>
+        </svg>
+        <div className="loader-progress"><span style={{ width: `${progress}%` }} /></div>
+        <div className="loader-meta"><span>{window.location.pathname === "/my-art" ? "Opening sketchbook" : "Opening portfolio"}</span><span>{progress}%</span></div>
+      </div>
+    </div>
+  );
+}
+
 function findProject(id: string) {
   return PROJECTS.find((project) => project.id === id);
 }
@@ -161,9 +191,14 @@ export default function App() {
   );
   const [pendingRoute, setPendingRoute] = useState<"/" | "/my-art" | null>(null);
   const [brushActive, setBrushActive] = useState(false);
+  const startIntroSwipe = useCallback(() => setBrushActive(true), []);
   const [activeVideo, setActiveVideo] = useState<{ title: string; videoId: string } | null>(null);
-  const projectsScrollRef = useRef<HTMLDivElement>(null);
-  const projectsPausedRef = useRef(false);
+  const [loading, setLoading] = useState(true);
+  const rail = useRef<HTMLDivElement>(null);
+  function slide(direction: number) {
+    const track = rail.current;
+    if (track) track.scrollBy({left: direction * ((track.firstElementChild?.clientWidth ?? 0) + 16), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+  }
   const videoDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -181,10 +216,14 @@ export default function App() {
   };
 
   const handleBrushCovered = () => {
+    if (loading) {
+      setLoading(false);
+      return;
+    }
     if (!pendingRoute) return;
     window.history.pushState({}, "", pendingRoute);
     setRoute(pendingRoute);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   const handleBrushComplete = () => {
@@ -213,7 +252,7 @@ export default function App() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [loading, route]);
 
   useEffect(() => {
     setLineIdx(0);
@@ -254,37 +293,6 @@ export default function App() {
 
   useEffect(() => {
     if (route !== "/") return;
-    const scroller = projectsScrollRef.current;
-    if (!scroller) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const step = (now: number) => {
-      const dt = Math.min(now - lastTime, 48);
-      lastTime = now;
-
-      if (!projectsPausedRef.current && !activeVideo) {
-        const half = scroller.scrollWidth / 2;
-        if (half > 0) {
-          scroller.scrollLeft += dt * 0.055;
-          if (scroller.scrollLeft >= half) {
-            scroller.scrollLeft -= half;
-          }
-        }
-      }
-      rafId = window.requestAnimationFrame(step);
-    };
-
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [route, activeVideo]);
-
-  useEffect(() => {
-    if (route !== "/") return;
     const root = rootRef.current;
     if (!root) return;
 
@@ -312,37 +320,6 @@ export default function App() {
       dialog.close();
     }
   }, [activeVideo]);
-
-  useEffect(() => {
-    if (route !== "/") return;
-    const scroller = projectsScrollRef.current;
-    if (!scroller) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const step = (now: number) => {
-      const dt = Math.min(now - lastTime, 48);
-      lastTime = now;
-
-      if (!projectsPausedRef.current && !activeVideo) {
-        const half = scroller.scrollWidth / 2;
-        if (half > 0) {
-          scroller.scrollLeft += dt * 0.055;
-          if (scroller.scrollLeft >= half) {
-            scroller.scrollLeft -= half;
-          }
-        }
-      }
-      rafId = window.requestAnimationFrame(step);
-    };
-
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [route, activeVideo]);
 
   useEffect(() => {
     if (route !== "/") return;
@@ -384,9 +361,8 @@ export default function App() {
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
-          y: 40,
-          opacity: 0,
-          duration: 0.85,
+          y: 14,
+          duration: 0.45,
           ease: "power3.out",
           scrollTrigger: {
             trigger: element,
@@ -398,10 +374,9 @@ export default function App() {
 
       gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {
         gsap.from(Array.from(group.children), {
-          y: 34,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.08,
+          y: 12,
+          duration: 0.4,
+          stagger: 0.03,
           ease: "power3.out",
           scrollTrigger: {
             trigger: group,
@@ -440,7 +415,7 @@ export default function App() {
       window.removeEventListener("load", refresh);
       ctx.revert();
     };
-  }, [route]);
+  }, [route, loading]);
 
   const lines = SCENE_LINES[scene] ?? SCENE_LINES.hero;
   const activeLine = tempLine ?? lines[lineIdx % lines.length];
@@ -470,29 +445,14 @@ export default function App() {
   const sdnProject = findProject("sdn-mitm-detector");
   const about = ABOUT_CHAPTERS[0];
 
-  if (route === "/my-art") {
-    return (
-      <>
-        <PaintBrushTransition
-          active={brushActive}
-          onCovered={handleBrushCovered}
-          onComplete={handleBrushComplete}
-        />
-        <MyArtPage onBack={() => navigateWithBrush("/")} />
-      </>
-    );
-  }
-
   return (
+    <>
+    {loading ? <PortfolioLoader onReady={startIntroSwipe} /> :
+      route === "/my-art" ? <MyArtPage onBack={() => navigateWithBrush("/")} /> : (
     <div
       ref={rootRef}
       className="min-h-screen overflow-x-clip bg-cream font-sans text-ink selection:bg-maroon selection:text-lime"
     >
-      <PaintBrushTransition
-        active={brushActive}
-        onCovered={handleBrushCovered}
-        onComplete={handleBrushComplete}
-      />
       <a
         href="#main-content"
         className="visually-hidden focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-lime"
@@ -657,17 +617,17 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="grid items-center gap-10 lg:grid-cols-[360px_1fr] lg:gap-16">
+            <div className="grid items-start gap-8 md:grid-cols-[minmax(180px,30%)_1fr] lg:gap-16">
               <div
                 data-reveal
-                className="ink-shadow-sm mx-auto w-full max-w-[360px] overflow-hidden rounded-[24px] border-2 border-ink bg-paper"
+                className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[24px] bg-paper"
               >
                 <img
                   src="/images/whoami.png"
                   alt="Prashamsa Aryal"
                   width={360}
                   height={450}
-                  className="aspect-[4/5] w-full object-cover"
+                  className="aspect-square w-full rounded-full object-cover"
                 />
               </div>
 
@@ -716,7 +676,7 @@ export default function App() {
           <div className="mx-auto max-w-[1040px]">
             <div data-reveal>
               <h2 className="font-young text-[clamp(36px,5vw,56px)] leading-[1.1]">
-                Work Experience <span aria-hidden="true">☺</span>
+                Work experience
               </h2>
               <p className="mt-2 font-code text-xs font-bold uppercase tracking-[0.14em] text-ink/75">
                 Where I show up &amp; build with the community
@@ -743,7 +703,7 @@ export default function App() {
                     href: PROFILE.linkedin,
                   },
                   ...VOLUNTEERING.map((role) => ({
-                    title: `${role.organization} — ${role.title}`,
+                    title: `${role.organization} · ${role.title}`,
                     subtitle: `${role.duration} · ${role.impact}`,
                     href: role.link ?? PROFILE.linkedin,
                   })),
@@ -777,294 +737,65 @@ export default function App() {
         <section
           id="projects"
           data-scene="projects"
-          className="scroll-mt-6 bg-cream py-20 sm:py-24"
-        >
-          <div className="mx-auto max-w-[1120px] px-6 sm:px-8">
-            <div data-reveal className="relative flex items-center justify-center">
-              <h2 className="w-full max-w-[560px] border-b border-ink/50 pb-3 text-center font-sans text-xs font-medium uppercase tracking-[0.26em] text-ink/85 sm:text-sm">
-                See My Work
-              </h2>
-
-              <div className="hidden items-center gap-2 sm:absolute sm:right-0 sm:flex">
-                <button
-                  type="button"
-                  aria-label="Scroll projects left"
-                  onClick={() => {
-                    projectsScrollRef.current?.scrollBy({ left: -360, behavior: "smooth" });
-                  }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/30 bg-paper text-ink transition-colors hover:bg-ink hover:text-cream"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Scroll projects right"
-                  onClick={() => {
-                    projectsScrollRef.current?.scrollBy({ left: 360, behavior: "smooth" });
-                  }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/30 bg-paper text-ink transition-colors hover:bg-ink hover:text-cream"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div
-            ref={projectsScrollRef}
-            onMouseEnter={() => {
-              projectsPausedRef.current = true;
-            }}
-            onMouseLeave={() => {
-              projectsPausedRef.current = false;
-            }}
-            onFocus={() => {
-              projectsPausedRef.current = true;
-            }}
-            onBlur={() => {
-              projectsPausedRef.current = false;
-            }}
-            className="mt-10 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <div className="flex w-max gap-5 px-6 sm:px-8">
-              {[...PROJECT_COLUMNS, ...PROJECT_COLUMNS].map((col, colIdx) => {
-                if (col.kind === "single") {
-                  const { project } = col;
-                  return (
-                    <article
-                      key={`${project.id}-${colIdx}`}
-                      data-scene={colIdx < PROJECT_COLUMNS.length ? project.id : undefined}
-                      className="flex h-[440px] w-[300px] shrink-0 flex-col overflow-hidden rounded-[20px] border-2 border-ink bg-paper sm:w-[340px]"
-                    >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          project.videoId &&
-                          setActiveVideo({ title: project.title, videoId: project.videoId })
-                        }
-                        aria-label={`Play demo video for ${project.title}`}
-                        className="group relative h-[240px] w-full shrink-0 overflow-hidden bg-ink text-left"
-                      >
-                        <img
-                          src={`https://img.youtube.com/vi/${project.videoId}/hqdefault.jpg`}
-                          alt={project.title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 flex items-center justify-center bg-ink/15 transition-colors group-hover:bg-ink/25"
-                        >
-                          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink/80 text-paper shadow-lg transition-transform group-hover:scale-110">
-                            <Play className="ml-0.5 h-5 w-5 fill-current" />
-                          </span>
-                        </span>
-                        <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 font-code text-[10px] font-bold uppercase tracking-[0.08em] text-ink">
-                          {project.badge ?? project.category}
-                        </span>
-                      </button>
-
-                      <div className="flex flex-1 flex-col p-5">
-                        <h3 className="line-clamp-1 font-young text-xl leading-tight">
-                          {project.title.split(/\s+[–—]\s+/)[0]}
-                        </h3>
-                        <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-ink/75">
-                          {project.description}
-                        </p>
-                        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-                          <div className="flex flex-wrap gap-1">
-                            {project.tags.slice(0, 2).map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full border border-ink/25 px-2 py-0.5 text-[10px] font-bold text-ink/80"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                          <div className="flex shrink-0 items-center gap-2">
-                            {project.sourceUrl && (
-                              <a
-                                href={project.sourceUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-bold text-cream hover:bg-maroon"
-                              >
-                                Code
-                                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                              </a>
-                            )}
-                            <a
-                              href={`https://youtu.be/${project.videoId}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 rounded-full border border-ink px-3 py-1.5 text-xs font-bold text-ink hover:bg-lime"
-                            >
-                              YouTube
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                }
-
-                return (
-                  <div
-                    key={`pair-${colIdx}`}
-                    className="flex h-[440px] w-[280px] shrink-0 flex-col gap-5 sm:w-[300px]"
-                  >
-                    {col.items.map((project, itemIdx) => (
-                      <article
-                        key={`${project.id}-${colIdx}`}
-                        className={`flex flex-1 flex-col justify-between overflow-hidden rounded-[20px] border-2 border-ink p-5 ${
-                          SMALL_BOX_COLORS[(colIdx + itemIdx) % SMALL_BOX_COLORS.length]
-                        }`}
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-code text-[10px] font-bold uppercase tracking-[0.1em] opacity-75">
-                              {project.category}
-                            </span>
-                            {(project.sourceUrl || project.liveUrl) && (
-                              <a
-                                href={project.sourceUrl ?? project.liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label={`Open ${project.title}`}
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-ink/30 hover:bg-ink hover:text-cream"
-                              >
-                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                              </a>
-                            )}
-                          </div>
-                          <h3 className="mt-2 line-clamp-1 font-young text-lg leading-snug">
-                            {project.title.split(/\s+[–—]\s+/)[0]}
-                          </h3>
-                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed opacity-85">
-                            {project.description}
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap gap-1 pt-2">
-                          {project.tags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full border border-ink/30 px-2 py-0.5 text-[10px] font-bold"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="skills"
-          data-scene="skills"
-          className="scroll-mt-6 bg-lime px-6 py-20 sm:px-8 sm:py-24"
+          className="scroll-mt-6 bg-[#f6f0e3] px-6 py-20 sm:px-8 sm:py-28"
         >
           <div className="mx-auto max-w-[1120px]">
-            <h2
-              data-reveal
-              className="max-w-[760px] font-young text-[clamp(40px,6vw,64px)] leading-[1.15]"
-            >
-              What I am
-              <br />
-              potentially good at <span aria-hidden="true">☺</span>
-            </h2>
-
-            <div data-stagger className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {orderedSkills.map((domain) => (
-                <div key={domain.id} className="text-center">
-                  <div className="ink-shadow-sm mx-auto mb-5 w-36 overflow-hidden rounded-[24px] border-2 border-ink bg-white sm:w-40">
-                    <video
-                      src={SKILL_VIDEOS[domain.id]}
-                      width={792}
-                      height={1122}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="metadata"
-                      {...({ loading: "lazy" } as Record<string, string>)}
-                      aria-hidden="true"
-                      className="block h-auto w-full object-cover"
-                    />
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <h2>Selected projects</h2>
+              <div className="flex gap-2">
+                <button className="rail-arrow" aria-label="Previous project" onClick={() => slide(-1)}>←</button>
+                <button className="rail-arrow" aria-label="Next project" onClick={() => slide(1)}>→</button>
+              </div>
+            </div>
+            <div className="project-rail" ref={rail} tabIndex={0} role="region" aria-label="Project gallery">
+              {PROJECTS.map((project, projectIndex) => (
+                <article key={project.id} className="project-sheet flex flex-col rounded-xl bg-[#e8eedb] p-6 sm:p-8">
+                  <div className="flex items-start justify-between gap-4 pt-2">
+                    <span className="font-code text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">{String(projectIndex + 1).padStart(2, "0")} · {project.category}</span>
+                    {project.badge && <span className="rounded-full bg-lime/70 px-2.5 py-1 text-[10px] font-bold text-ink">{project.badge}</span>}
                   </div>
-                  <h3 className="rounded-full border-2 border-dashed border-ink bg-lav px-4 py-2.5 text-lg font-bold">
-                    {domain.id === "ai-ml"
-                      ? "AI & ML"
-                      : domain.id === "systems"
-                        ? "Systems & DevOps"
-                        : domain.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed">{domain.skills.join(", ")}</p>
-                </div>
+                  <div className="mt-10 max-w-[620px]">
+                    <h3 className={`font-editorial leading-[.98] ${"text-3xl sm:text-4xl"}`}>{project.shortTitle ?? project.title.split(/\s+[–]\s+/)[0]}</h3>
+                    <p className="mt-4 max-w-[560px] text-[14px] leading-[1.65] text-ink/72">{project.description}</p>
+                  </div>
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
+                    <div className="flex flex-wrap gap-1.5">{project.tags.slice(0, 3).map((tag) => <span key={tag} className="rounded-full border border-ink/15 bg-white/50 px-2.5 py-1 font-code text-[10px] text-ink/70">{tag}</span>)}</div>
+                    <div className="flex items-center gap-2">
+                      {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-bold text-cream transition-colors hover:bg-forest">View code <ArrowUpRight className="h-3.5 w-3.5" /></a>}
+                      {project.videoId && <button type="button" onClick={() => setActiveVideo({ title: project.title, videoId: project.videoId! })} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-ink/20 px-4 py-2 text-xs font-bold transition-colors hover:bg-lime"><Play className="h-3.5 w-3.5 fill-current" /> Demo</button>}
+                    </div>
+                  </div>
+                </article>
               ))}
+            </div>
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-ink/12 pt-6">
+              <span className="font-code text-[10px] font-bold uppercase tracking-[0.14em] text-ink/50">More experiments in the archive</span>
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-bold text-cream transition-transform hover:-translate-y-1">Browse GitHub <ArrowUpRight className="h-4 w-4" /></a>
             </div>
           </div>
         </section>
 
-        <section data-scene="sdn-mitm-detector" className="bg-paper px-6 py-20 sm:px-8 sm:py-24">
-          <div className="mx-auto grid max-w-[1120px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            <div data-reveal>
-              <span className="inline-flex rounded-full border border-ink px-4 py-1.5 font-code text-[10px] font-bold uppercase tracking-[0.12em]">
-                Research spotlight
-              </span>
-              <h2 className="mt-5 font-editorial text-[clamp(36px,5vw,56px)] leading-[1.08]">
-                Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM
-              </h2>
 
-              <h3 className="mt-8 font-young text-2xl">01 &nbsp;Background</h3>
-              <p className="mt-2 leading-[1.7]">
-                ARP poisoning, SSL stripping, session hijacking, and DNS hijacking threaten
-                software-defined networks.
-              </p>
-
-              <h3 className="mt-7 font-young text-2xl">02 &nbsp;Solution</h3>
-              <p className="mt-2 max-w-[620px] leading-[1.7]">
-                {sdnProject?.explanation ??
-                  "A Ryu controller extracts 25 per-flow features, scores them with a CNN+LSTM and blocks the attacker inline."}
-              </p>
-
-              {sdnProject?.sourceUrl && (
-                <a
-                  href={sdnProject.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-bold text-cream transition-transform hover:-translate-y-0.5"
-                >
-                  View the code
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
-            </div>
-
-            <div data-reveal className="flex justify-center">
-              <div className="ink-shadow-sm w-full max-w-[320px] rounded-[44px] border-[10px] border-ink bg-coral px-5 py-9 text-center font-bold">
-                <div className="rounded-2xl bg-white p-4">Network flow</div>
-                <div className="py-2 text-xl" aria-hidden="true">
-                  ↓
-                </div>
-                <div className="rounded-2xl bg-white p-4">25 features (Ryu)</div>
-                <div className="py-2 text-xl" aria-hidden="true">
-                  ↓
-                </div>
-                <div className="rounded-2xl bg-white p-4">CNN + LSTM score</div>
-                <div className="py-2 text-xl" aria-hidden="true">
-                  ↓
-                </div>
-                <div className="rounded-2xl bg-ink p-4 text-lime">Attacker blocked</div>
-                <p className="pt-4 text-sm">Live Mininet attacks flagged in 5–20 s</p>
-              </div>
-            </div>
+        <section id="research" data-scene="sdn-mitm-detector" className="bg-paper px-6 py-16">
+          <div className="mx-auto max-w-[1120px]">
+            <h2>Research archive</h2>
+            <ol className="mt-8 border-t border-ink/30">
+              {[
+                { field: "Network security", title: sdnProject?.title, abstract: sdnProject?.description },
+                { field: "Speech processing", title: "Target Speaker Extraction" },
+                { field: "Media verification", title: "Evidence-Grounded Detection of Old Videos Reposted as New" },
+              ].map((work, i) => (
+                <li key={work.field} className="grid gap-3 border-b border-ink/20 py-6 md:grid-cols-[1fr_2fr]">
+                  <p className="font-code text-sm text-forest">0{i + 1} / {work.field}</p>
+                  <div><h3 className="text-2xl font-bold">{work.title}</h3>
+                    {work.abstract && <details className="mt-4"><summary className="cursor-pointer font-semibold">Read abstract · Accepted at 10Con</summary>
+                      <p className="my-3 max-w-prose leading-relaxed">{work.abstract}</p>
+                      <a className="font-bold underline" href={sdnProject?.sourceUrl}>Research code ↗</a>
+                    </details>}
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -1120,7 +851,7 @@ export default function App() {
             <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="font-editorial text-[clamp(44px,6vw,64px)] leading-none">
-                  Field notes
+                  Writing on Medium
                 </h2>
               </div>
               <a
@@ -1135,17 +866,17 @@ export default function App() {
             </div>
 
             <div data-stagger className="mt-8 grid gap-5 md:grid-cols-3">
-              {BLOG_POSTS.map((post, index) => (
+              {BLOG_POSTS.map((post) => (
                 <a
                   key={post.id}
                   href={post.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="card-lift flex flex-col rounded-[24px] border-2 border-ink bg-cream p-6 text-ink no-underline"
+                  className="journal-entry flex flex-col gap-2 border-t border-ink/20 py-6 text-ink no-underline"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-code text-[10px] font-bold uppercase tracking-[0.12em] text-ink/60">
-                      Medium / {String(index + 1).padStart(2, "0")}
+                      {post.pubDate} · {post.readTime}
                     </span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </div>
@@ -1176,11 +907,11 @@ export default function App() {
             <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="font-editorial text-[clamp(44px,6vw,64px)] leading-none">
-                  My art &amp; adventures ↓
+                  My art &amp; adventures
                 </h2>
               </div>
               <p className="max-w-[360px] text-sm leading-relaxed text-ink/65">
-                A few frames from outside the terminal — trails, people, and places that keep my
+                A few frames from outside the terminal · trails, people, and places that keep my
                 perspective sharp.
               </p>
             </div>
@@ -1189,7 +920,7 @@ export default function App() {
               {ART_FRAMES.map((frame) => (
                 <figure
                   key={frame.label}
-                  className={`group relative overflow-hidden rounded-[24px] border-2 border-ink ${frame.color}`}
+                  className={`group relative overflow-hidden rounded-2xl ${frame.color}`}
                 >
                   <img
                     src={frame.src}
@@ -1201,6 +932,51 @@ export default function App() {
                     {frame.label}
                   </figcaption>
                 </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="skills"
+          data-scene="skills"
+          className="scroll-mt-6 bg-lime px-6 py-20 sm:px-8 sm:py-24"
+        >
+          <div className="mx-auto max-w-[1120px]">
+            <h2
+              data-reveal
+              className="max-w-[760px] font-young text-[clamp(40px,6vw,64px)] leading-[1.15]"
+            >
+              My toolkit
+            </h2>
+
+            <div data-stagger className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {orderedSkills.map((domain) => (
+                <div key={domain.id} className="text-center">
+                  <div className="mx-auto mb-5 w-36 overflow-hidden rounded-[24px] bg-white sm:w-40">
+                    <video
+                      src={SKILL_VIDEOS[domain.id]}
+                      width={792}
+                      height={1122}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      {...({ loading: "lazy" } as Record<string, string>)}
+                      aria-hidden="true"
+                      className="block h-auto w-full object-cover"
+                    />
+                  </div>
+                  <h3 className="rounded-full border-2 border-dashed border-ink bg-lav px-4 py-2.5 text-lg font-bold">
+                    {domain.id === "ai-ml"
+                      ? "AI & ML"
+                      : domain.id === "systems"
+                        ? "Systems & DevOps"
+                        : domain.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed">{domain.skills.join(", ")}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -1405,8 +1181,7 @@ export default function App() {
             className="absolute bottom-4 right-[12%] hidden w-24 sm:block sm:w-28 lg:right-[16%] lg:w-32"
           />
         </div>
-
-        <div className="relative z-10 flex w-full max-w-[540px] flex-col items-center gap-5 rounded-full bg-white px-8 py-12 text-center sm:aspect-square sm:justify-center sm:px-12">
+        <div className="studio-footer">
           <video
             src="/videos/artist.mp4"
             width={1920}
@@ -1473,7 +1248,7 @@ export default function App() {
           </div>
 
           <p className="font-code text-[10px] font-bold uppercase tracking-[0.12em] text-ink/55">
-            © 2026 {PROFILE.name} · made with too many terminal tabs
+            © 2026 {PROFILE.name}
           </p>
         </div>
       </footer>
@@ -1513,6 +1288,8 @@ export default function App() {
           </div>
         )}
       </dialog>
-    </div>
+    </div>)}
+    <PaintBrushTransition active={brushActive} onCovered={handleBrushCovered} onComplete={handleBrushComplete} />
+    </>
   );
 }

@@ -122,7 +122,7 @@ export default function HeroSection() {
             <span className="text-celadon font-semibold">Pulchowk Campus</span>. I build and
             evaluate AI systems:{' '}
             <span className="text-celadon font-semibold">network-security ML</span>,
-            retrieval-augmented learning tools, and real-time pose understanding — alongside
+            retrieval-augmented learning tools, and real-time pose understanding · alongside
             full-stack web products.
           </motion.p>
 
@@ -210,7 +210,7 @@ export default function HeroSection() {
               setIsBlinking(true)
               window.setTimeout(() => setIsBlinking(false), 180)
             }}
-            title="Interactive optical sensors — move your cursor or click to blink"
+            title="Interactive optical sensors · move your cursor or click to blink"
             className="flex items-center justify-center gap-5 sm:gap-6 mb-5 cursor-pointer select-none"
           >
             {[0, 1].map((eyeIdx) => (
