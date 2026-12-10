@@ -4,6 +4,7 @@ import { ARTWORKS, type ArtworkItem } from "../data/artworks";
 
 type MyArtPageProps = {
   onBack: () => void;
+  ready: boolean;
 };
 
 const ASPECT_CLASSES: Record<ArtworkItem["aspect"], string> = {
@@ -13,7 +14,7 @@ const ASPECT_CLASSES: Record<ArtworkItem["aspect"], string> = {
   tall: "aspect-[2/3]",
 };
 
-export default function MyArtPage({ onBack }: MyArtPageProps) {
+export default function MyArtPage({ onBack, ready }: MyArtPageProps) {
   const [activeItem, setActiveItem] = useState<ArtworkItem | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -29,8 +30,8 @@ export default function MyArtPage({ onBack }: MyArtPageProps) {
 
   return (
     <div className="min-h-screen bg-paper text-ink selection:bg-maroon selection:text-lime">
-      <div className="mx-auto max-w-[1360px] px-6 pb-24 pt-8 sm:px-10 sm:pt-12">
-        <div className="mb-10 flex items-center justify-between">
+      <div className="mx-auto max-w-[1360px] px-5 pb-14 pt-6 sm:px-10 sm:pb-24 sm:pt-12">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-3 sm:mb-10">
           <button
             type="button"
             onClick={onBack}
@@ -45,8 +46,8 @@ export default function MyArtPage({ onBack }: MyArtPageProps) {
           </span>
         </div>
 
-        <header className="flex items-end justify-between gap-6 pb-10 sm:pb-14">
-          <h1 className="font-editorial text-[clamp(60px,10vw,124px)] leading-[0.9] tracking-[-0.02em] text-ink">
+        <header className={`flex items-end justify-between gap-4 pb-6 sm:pb-14 ${ready ? "art-heading-in" : ""}`}>
+          <h1 className="font-editorial text-[clamp(52px,10vw,124px)] leading-[0.9] tracking-[-0.02em] text-ink">
             My Art
           </h1>
 
@@ -82,6 +83,7 @@ export default function MyArtPage({ onBack }: MyArtPageProps) {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveItem(item)}
+                aria-label={item.title}
                 className="group relative mb-4 block w-full break-inside-avoid overflow-hidden bg-[#efe6d2] text-left sm:mb-5"
               >
                 <div className={`relative w-full overflow-hidden ${ASPECT_CLASSES[item.aspect]}`}>
@@ -104,7 +106,7 @@ export default function MyArtPage({ onBack }: MyArtPageProps) {
                   ) : (
                     <div
                       style={{ backgroundColor: item.placeholderBg ?? "#efe6d2" }}
-                      className={`flex h-full w-full flex-col justify-between p-5 transition-transform duration-500 group-hover:scale-[1.02] ${
+                      className={`flex h-full w-full flex-col justify-between p-2.5 transition-transform duration-500 group-hover:scale-[1.02] sm:p-5 ${
                         item.placeholderBg === "#14120f" ? "text-paper" : "text-ink"
                       }`}
                     >
@@ -112,7 +114,7 @@ export default function MyArtPage({ onBack }: MyArtPageProps) {
                         {item.medium}
                       </span>
                       <div>
-                        <p className="font-editorial text-2xl leading-tight">{item.title}</p>
+                        <p className="font-editorial text-base leading-tight sm:text-2xl">{item.title}</p>
                         <p className="mt-1 font-code text-[10px] opacity-55">{item.year}</p>
                       </div>
                     </div>

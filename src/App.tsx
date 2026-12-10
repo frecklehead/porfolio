@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import HeroName from "./components/HeroName";
 import Mascot, { MASCOT_LOOKS, type MascotLook } from "./components/Mascot";
 import MyArtPage from "./components/MyArtPage";
 import PaintBrushTransition from "./components/PaintBrushTransition";
@@ -27,7 +28,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const SCENE_LINES: Record<string, string[]> = {
-  hero: ["Hi, I'm Pra. That's me in the video.", "Scroll down · there is a lot to see."],
+  hero: ["Hi, I'm Pra. Welcome to my portfolio!", "Scroll down · there is a lot to see."],
   about: ["The human behind the terminal.", "Still loyal to #00FF00."],
   work: ["I show up for the community.", "IEEE WIE, open source, and lots of workshops."],
   projects: ["These are my favourite builds.", "Tap through to GitHub or a demo video."],
@@ -37,7 +38,7 @@ const SCENE_LINES: Record<string, string[]> = {
   art: ["Off the clock.", "Trails, photographs, and good light."],
   contact: ["Got a project or role? Let's talk.", "Click my email to copy it."],
   "sdn-mitm-detector": [
-    "My 10Con research paper.",
+    "My IEEE TENCON research paper.",
     "25 per-flow features scored by CNN+LSTM.",
     "Attacks are blocked inline.",
   ],
@@ -54,6 +55,7 @@ const SCENE_LINES: Record<string, string[]> = {
 };
 
 const SKILL_ORDER = ["ai-ml", "languages", "frontend", "backend", "databases", "systems"] as const;
+const WIDE_LAYOUT = "(min-width: 768px)";
 
 const SKILL_VIDEOS: Record<string, string> = {
   "ai-ml": "/videos/skills/ai-ml.mp4",
@@ -102,10 +104,12 @@ const SOCIAL_LINKS = [
 function PortfolioLoader({
   contentRef,
   route,
+  wide,
   onReady,
 }: {
   contentRef: RefObject<HTMLDivElement | null>;
   route: "/" | "/my-art";
+  wide: boolean;
   onReady: () => void;
 }) {
   const [progress, setProgress] = useState(0);
@@ -149,7 +153,7 @@ function PortfolioLoader({
       window.clearTimeout(slowTimer);
       listeners.abort();
     };
-  }, [contentRef, onReady, route]);
+  }, [contentRef, onReady, route, wide]);
 
   return (
     <div className="portfolio-loader">
@@ -216,12 +220,21 @@ export default function App() {
   const startIntroSwipe = useCallback(() => setBrushActive(true), []);
   const [activeVideo, setActiveVideo] = useState<{ title: string; videoId: string } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE_LAYOUT).matches);
   const rail = useRef<HTMLDivElement>(null);
   function slide(direction: number) {
     const track = rail.current;
     if (track) track.scrollBy({left: direction * ((track.firstElementChild?.clientWidth ?? 0) + 16), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
   }
   const videoDialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const layout = window.matchMedia(WIDE_LAYOUT);
+    const updateLayout = () => setWide(layout.matches);
+    updateLayout();
+    layout.addEventListener("change", updateLayout);
+    return () => layout.removeEventListener("change", updateLayout);
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -274,7 +287,7 @@ export default function App() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [loading, route]);
+  }, [loading, route, wide]);
 
   useEffect(() => {
     setLineIdx(0);
@@ -320,7 +333,7 @@ export default function App() {
     syncPlayback();
     query.addEventListener("change", syncPlayback);
     return () => query.removeEventListener("change", syncPlayback);
-  }, [loading, route]);
+  }, [loading, route, wide]);
 
   useEffect(() => {
     const dialog = videoDialogRef.current;
@@ -337,10 +350,8 @@ export default function App() {
     const root = rootRef.current;
     if (!root) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    const ctx = gsap.context(() => {
+    const motion = gsap.matchMedia(root);
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from("[data-hero-rise]", {
         y: 30,
         opacity: 0,
@@ -350,30 +361,33 @@ export default function App() {
         delay: 0.1,
       });
 
-      gsap.from("[data-hero-media]", {
-        y: 24,
-        opacity: 0,
-        scale: 0.96,
-        rotate: -1.5,
-        duration: 1.05,
-        ease: "power3.out",
-      });
+      if (wide) {
+        gsap.from("[data-hero-media]", {
+          y: 24,
+          opacity: 0,
+          scale: 0.96,
+          rotate: -1.5,
+          duration: 1.05,
+          ease: "power3.out",
+        });
 
-      gsap.to("[data-hero-media]", {
-        yPercent: 7,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#home",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
+        gsap.to("[data-hero-media]", {
+          yPercent: 7,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#home",
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
-          y: 14,
-          duration: 0.45,
+          y: 18,
+          opacity: 0.5,
+          duration: 0.55,
           ease: "power3.out",
           scrollTrigger: {
             trigger: element,
@@ -383,17 +397,26 @@ export default function App() {
         });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-stagger]").forEach((group) => {
-        gsap.from(Array.from(group.children), {
+      gsap.utils.toArray<HTMLElement>("[data-stagger] > *, [data-row-spotlight]").forEach((item) => {
+        gsap.from(item, {
           y: 12,
-          duration: 0.4,
-          stagger: 0.03,
+          opacity: 0.55,
+          duration: 0.5,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: group,
-            start: "top 84%",
+            trigger: item,
+            start: "top 91%",
             once: true,
           },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-row-spotlight]").forEach((row) => {
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top 58%",
+          end: "bottom 58%",
+          toggleClass: "row-in-view",
         });
       });
 
@@ -417,16 +440,16 @@ export default function App() {
           },
         });
       });
-    }, root);
+    });
 
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
 
     return () => {
       window.removeEventListener("load", refresh);
-      ctx.revert();
+      motion.revert();
     };
-  }, [route, loading]);
+  }, [route, loading, wide]);
 
   const lines = SCENE_LINES[scene] ?? SCENE_LINES.hero;
   const activeLine = tempLine ?? lines[lineIdx % lines.length];
@@ -459,7 +482,7 @@ export default function App() {
   return (
     <>
     <div ref={contentRef} inert={loading}>
-    {route === "/my-art" ? <MyArtPage onBack={() => navigateWithBrush("/")} /> : (
+    {route === "/my-art" ? <MyArtPage ready={!loading} onBack={() => navigateWithBrush("/")} /> : (
     <div
       ref={rootRef}
       className="min-h-screen overflow-x-clip bg-cream font-sans text-ink selection:bg-maroon selection:text-lime"
@@ -474,11 +497,11 @@ export default function App() {
       <header
         id="home"
         data-scene="hero"
-        className="scroll-mt-6 bg-[#b9e300] px-6 pb-16 pt-6 sm:px-8 sm:pb-20"
+        className="scroll-mt-6 bg-[#b9e300] px-5 pb-12 pt-3 sm:px-8 md:pb-20 md:pt-6"
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-bold sm:justify-end sm:gap-x-7 sm:gap-y-2 sm:text-[15px]"
+          className="mx-auto grid max-w-[1120px] grid-cols-4 items-center gap-x-1 text-center text-sm font-bold md:flex md:flex-wrap md:justify-end md:gap-x-7 md:gap-y-2 md:text-[15px]"
         >
           <a
             className="py-3 hover:underline hover:decoration-2 hover:underline-offset-4"
@@ -518,14 +541,14 @@ export default function App() {
           </a>
           <a
             href="#contact"
-            className="rounded-full bg-ink px-5 py-2.5 text-cream transition-transform hover:-translate-y-0.5"
+            className="col-span-2 min-h-11 rounded-full bg-ink px-3 py-3 text-cream transition-transform hover:-translate-y-0.5 md:px-5"
           >
             Contact →
           </a>
         </nav>
 
-        <div className="mx-auto mt-6 grid max-w-[1260px] items-center gap-8 lg:grid-cols-1">
-          <div
+        <div className="mx-auto mt-8 grid max-w-[1260px] items-center gap-8 md:mt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-cols-1">
+          {wide && <div
             data-hero-media
             className="relative w-full lg:col-start-1 lg:row-start-1 lg:w-[70%] lg:justify-self-start"
           >
@@ -543,9 +566,9 @@ export default function App() {
                 aria-label="Hero animation by Prashamsa Aryal"
               />
             </div>
-          </div>
+          </div>}
 
-          <div className="relative z-10 flex flex-col gap-6 lg:col-start-1 lg:row-start-1 lg:w-[54%] lg:justify-self-end">
+          <div className="relative z-10 flex min-w-0 flex-col gap-4 md:gap-6 lg:col-start-1 lg:row-start-1 lg:w-[54%] lg:justify-self-end">
             <span
               data-hero-rise
               className="font-code text-xs font-bold uppercase tracking-[0.16em] text-ink/70"
@@ -553,24 +576,13 @@ export default function App() {
               {PROFILE.status} · {PROFILE.location}
             </span>
 
-            <h1
-              data-hero-rise
-              className="font-oswald text-[clamp(52px,8vw,108px)] font-semibold uppercase leading-[0.98] tracking-[-0.02em]"
-            >
-              Prashamsa Aryal
-            </h1>
+            <HeroName ready={!loading} />
 
             <div
               data-hero-rise
               className="flex flex-wrap items-center gap-x-3 gap-y-1 font-code text-base font-bold sm:text-lg"
             >
               <span>Software Engineer · AI/ML Enthusiast</span>
-              <span className="caret-blink" aria-hidden="true">
-                |
-              </span>
-              <span className="text-forest" aria-hidden="true">
-                ✦
-              </span>
             </div>
 
             <p data-hero-rise className="max-w-[560px] text-[18px] leading-[1.65] sm:text-[21px]">
@@ -578,17 +590,17 @@ export default function App() {
               products people can actually use.
             </p>
 
-            <div data-hero-rise className="flex flex-wrap items-center gap-3 font-bold">
+            <div data-hero-rise className="grid max-w-sm grid-cols-2 gap-2 text-sm font-bold sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:gap-3 sm:text-base">
               <a
                 href="#projects"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-maroon px-6 py-3.5 text-cream transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-maroon px-2 py-3 text-cream transition-transform hover:-translate-y-0.5 sm:gap-2 sm:px-6 sm:py-3.5"
               >
                 View my work
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-ink px-6 py-3 text-ink transition-colors hover:bg-ink hover:text-lime"
+                className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border-2 border-ink px-2 py-3 text-ink transition-colors hover:bg-ink hover:text-lime sm:gap-2 sm:px-6"
               >
                 Let&apos;s connect
                 <Mail className="h-4 w-4" aria-hidden="true" />
@@ -597,7 +609,7 @@ export default function App() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center rounded-xl bg-ink px-4 py-3 text-lime transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ink px-4 py-3 text-lime transition-transform hover:-translate-y-0.5"
               >
                 GitHub
               </a>
@@ -605,7 +617,7 @@ export default function App() {
                 href={PROFILE.youtube}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center rounded-xl bg-ink px-4 py-3 text-lime transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ink px-4 py-3 text-lime transition-transform hover:-translate-y-0.5"
               >
                 YouTube
               </a>
@@ -618,9 +630,9 @@ export default function App() {
         <section
           id="about"
           data-scene="about"
-          className="scroll-mt-6 bg-gold px-6 py-20 sm:px-8 sm:py-24"
+          className="scroll-mt-6 bg-gold px-5 py-12 md:px-8 md:py-24"
         >
-          <div className="mx-auto flex max-w-[1120px] flex-col gap-10">
+          <div className="mx-auto flex max-w-[1120px] flex-col gap-6 md:gap-10">
             <div data-reveal>
               <h2 className="font-wide text-[clamp(52px,7vw,84px)] font-black leading-none text-red-deep">
                 About
@@ -628,7 +640,7 @@ export default function App() {
             </div>
 
             <div className="grid items-start gap-8 md:grid-cols-[minmax(180px,30%)_1fr] lg:gap-16">
-              <div
+              {wide && <div
                 data-reveal
                 className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[24px] bg-paper"
               >
@@ -639,10 +651,10 @@ export default function App() {
                   height={450}
                   className="aspect-square w-full rounded-full object-cover"
                 />
-              </div>
+              </div>}
 
               <div data-reveal className="max-w-[640px]">
-                <div className="space-y-5 text-[18px] leading-[1.7] sm:text-[20px]">
+                <div data-stagger className="space-y-4 text-[17px] leading-relaxed sm:text-[20px]">
                   {about.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -694,7 +706,7 @@ export default function App() {
             </div>
 
             <div className="mt-10 grid items-center gap-10 md:grid-cols-[290px_1fr] lg:grid-cols-[340px_1fr] lg:gap-16">
-              <div data-reveal className="mx-auto w-[260px] sm:w-[300px] lg:w-[330px]">
+              {wide && <div data-reveal className="mx-auto w-full max-w-[330px]">
                 <img
                   src="/images/IMG_2578.JPG"
                   alt="Prashamsa Aryal"
@@ -703,9 +715,9 @@ export default function App() {
                   style={{ clipPath: "url(#clover-clip)" }}
                   className="aspect-square w-full object-cover"
                 />
-              </div>
+              </div>}
 
-              <div data-stagger className="divide-y-2 divide-dashed divide-ink/40 border-y-2 border-dashed border-ink/40">
+              <div className="min-w-0 border-t border-ink/20">
                 {[
                   {
                     title: "Saubhagya Group",
@@ -723,7 +735,8 @@ export default function App() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center justify-between gap-4 py-5 text-ink transition-transform hover:translate-x-1"
+                    data-row-spotlight
+                    className="group flex items-center justify-between gap-3 border-b border-ink/20 px-3 py-4 text-ink md:px-5"
                   >
                     <div>
                       <h3 className="font-young text-[clamp(20px,2.6vw,26px)] leading-snug">
@@ -747,24 +760,24 @@ export default function App() {
         <section
           id="projects"
           data-scene="projects"
-          className="scroll-mt-6 bg-[#f6f0e3] px-6 py-20 sm:px-8 sm:py-28"
+          className="scroll-mt-6 bg-[#f6f0e3] px-5 py-12 md:px-8 md:py-28"
         >
           <div className="mx-auto max-w-[1120px]">
-            <div className="flex flex-wrap items-end justify-between gap-5">
+            <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
               <h2>Selected projects</h2>
               <div className="flex gap-2">
                 <button className="rail-arrow" aria-label="Previous project" onClick={() => slide(-1)}>←</button>
                 <button className="rail-arrow" aria-label="Next project" onClick={() => slide(1)}>→</button>
               </div>
             </div>
-            <div className="project-rail" ref={rail} tabIndex={0} role="region" aria-label="Project gallery">
+            <div className="project-rail" ref={rail} tabIndex={0} role="region" aria-label="Project gallery" data-reveal>
               {PROJECTS.map((project, projectIndex) => (
-                <article key={project.id} className="project-sheet flex flex-col rounded-xl bg-[#e8eedb] p-6 sm:p-8">
-                  <div className="flex items-start justify-between gap-4 pt-2">
+                <article key={project.id} className="project-sheet flex min-w-0 flex-col rounded-xl bg-[#e8eedb] p-4 sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-2 pt-2">
                     <span className="font-code text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">{String(projectIndex + 1).padStart(2, "0")} · {project.category}</span>
                     {project.badge && <span className="rounded-full bg-lime/70 px-2.5 py-1 text-[10px] font-bold text-ink">{project.badge}</span>}
                   </div>
-                  <div className="mt-10 max-w-[620px]">
+                  <div className="mt-6 max-w-[620px] sm:mt-10">
                     <h3 className={`font-editorial leading-[.98] ${"text-3xl sm:text-4xl"}`}>{project.shortTitle ?? project.title.split(/\s+[–]\s+/)[0]}</h3>
                     <p className="mt-4 max-w-[560px] text-[14px] leading-[1.65] text-ink/72">{project.description}</p>
                   </div>
@@ -786,19 +799,19 @@ export default function App() {
         </section>
 
 
-        <section id="research" data-scene="sdn-mitm-detector" className="bg-paper px-6 py-16">
+        <section id="research" data-scene="sdn-mitm-detector" className="bg-paper px-5 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-[1120px]">
-            <h2>Research archive</h2>
+            <h2 data-reveal>Research archive</h2>
             <ol className="mt-8 border-t border-ink/30">
               {[
                 { field: "Network security", title: sdnProject?.title, abstract: sdnProject?.description },
                 { field: "Speech processing", title: "Target Speaker Extraction" },
                 { field: "Media verification", title: "Evidence-Grounded Detection of Old Videos Reposted as New" },
               ].map((work, i) => (
-                <li key={work.field} className="grid gap-3 border-b border-ink/20 py-6 md:grid-cols-[1fr_2fr]">
+                <li key={work.field} data-row-spotlight className="grid gap-2 border-b border-ink/20 px-3 py-4 md:grid-cols-[1fr_2fr] md:gap-3 md:px-5 md:py-6">
                   <p className="font-code text-sm text-forest">0{i + 1} / {work.field}</p>
-                  <div><h3 className="text-2xl font-bold">{work.title}</h3>
-                    {work.abstract && <details className="mt-4"><summary className="cursor-pointer font-semibold">Read abstract · Accepted at 10Con</summary>
+                  <div><h3 className="text-xl font-bold leading-snug md:text-2xl">{work.title}</h3>
+                    {work.abstract && <details className="mt-4"><summary className="cursor-pointer font-semibold">Read abstract · Accepted at IEEE TENCON</summary>
                       <p className="my-3 max-w-prose leading-relaxed">{work.abstract}</p>
                       <a className="font-bold underline" href={sdnProject?.sourceUrl}>Research code ↗</a>
                     </details>}
@@ -812,7 +825,7 @@ export default function App() {
         <section
           id="wins"
           data-scene="wins"
-          className="scroll-mt-6 bg-[#fdb44f] px-6 py-20 sm:px-8 sm:py-24"
+          className="scroll-mt-6 bg-[#fdb44f] px-5 py-12 md:px-8 md:py-24"
         >
           <div className="mx-auto max-w-[1120px]">
             <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
@@ -820,7 +833,7 @@ export default function App() {
                 Little Wins
               </h2>
 
-              <video
+              {wide && <video
                 src="/videos/wins.mp4"
                 width={1584}
                 height={1122}
@@ -830,10 +843,10 @@ export default function App() {
                 preload="auto"
                 aria-hidden="true"
                 className="aspect-[1584/1122] w-48 shrink-0 object-contain sm:w-60"
-              />
+              />}
             </div>
 
-            <div data-stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-stagger className="mt-6 grid gap-3 sm:grid-cols-2 md:mt-10 md:gap-5 lg:grid-cols-4">
               {ACHIEVEMENTS.map((achievement) => (
                 <article key={achievement.id} className="rounded-[24px] bg-paper p-7">
                   <p className="font-oswald text-4xl leading-none">{achievement.date}</p>
@@ -853,7 +866,7 @@ export default function App() {
         <section
           id="writing"
           data-scene="writing"
-          className="scroll-mt-6 bg-paper px-6 py-20 sm:px-8 sm:py-24"
+          className="scroll-mt-6 bg-paper px-5 py-12 md:px-8 md:py-24"
         >
           <div className="mx-auto max-w-[1120px]">
             <div data-reveal className="flex flex-wrap items-end justify-between gap-4">
@@ -888,7 +901,7 @@ export default function App() {
                     </span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-8 text-lg font-bold leading-snug">{post.title}</h3>
+                  <h3 className="mt-3 text-lg font-bold leading-snug md:mt-8">{post.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink/70">{post.excerpt}</p>
                   <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                     {post.tags.slice(0, 3).map((tag) => (
@@ -909,7 +922,7 @@ export default function App() {
         <section
           id="art"
           data-scene="art"
-          className="scroll-mt-6 bg-paper px-6 pb-20 pt-4 sm:px-8 sm:pb-24"
+          className="scroll-mt-6 bg-paper px-5 pb-12 pt-4 md:px-8 md:pb-24"
         >
           <div className="mx-auto max-w-[1120px]">
             <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -925,7 +938,7 @@ export default function App() {
             </div>
 
             <div data-stagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {ART_FRAMES.map((frame) => (
+              {(wide ? ART_FRAMES : ART_FRAMES.slice(0, 2)).map((frame) => (
                 <figure
                   key={frame.label}
                   className={`group relative overflow-hidden rounded-2xl ${frame.color}`}
@@ -933,7 +946,7 @@ export default function App() {
                   <img
                     src={frame.src}
                     alt={frame.alt}
-                    className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105 md:aspect-[3/4]"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-10 text-xs font-bold text-cream">
                     {frame.label}
@@ -947,7 +960,7 @@ export default function App() {
         <section
           id="skills"
           data-scene="skills"
-          className="scroll-mt-6 bg-lime px-6 py-20 sm:px-8 sm:py-24"
+          className="scroll-mt-6 bg-lime px-5 py-12 md:px-8 md:py-24"
         >
           <div className="mx-auto max-w-[1120px]">
             <h2
@@ -960,7 +973,7 @@ export default function App() {
             <div data-stagger className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {orderedSkills.map((domain) => (
                 <div key={domain.id} className="text-center">
-                  <div className="mx-auto mb-5 w-36 overflow-hidden rounded-[24px] bg-white sm:w-40">
+                  {wide && <div className="mx-auto mb-5 w-36 overflow-hidden rounded-[24px] bg-white sm:w-40">
                     <video
                       src={SKILL_VIDEOS[domain.id]}
                       width={792}
@@ -972,7 +985,7 @@ export default function App() {
                       aria-hidden="true"
                       className="block h-auto w-full object-cover"
                     />
-                  </div>
+                  </div>}
                   <h3 className="rounded-full border-2 border-dashed border-ink bg-lav px-4 py-2.5 text-lg font-bold">
                     {domain.id === "ai-ml"
                       ? "AI & ML"
@@ -988,13 +1001,14 @@ export default function App() {
         </section>
 
         <section id="contact" data-scene="contact" className="flex scroll-mt-6 flex-wrap bg-berry">
-          <div className="min-w-[320px] flex-1 px-6 py-20 text-sun sm:px-10 sm:py-24">
-            <h2 className="font-wide text-[clamp(44px,6vw,68px)] font-black leading-none text-pink">
+          <div className="min-w-0 flex-1 px-5 py-12 text-sun md:px-10 md:py-24">
+            <h2 data-reveal className="font-wide text-[clamp(44px,6vw,68px)] font-black leading-none text-pink">
               Talk to me
             </h2>
 
             <button
               type="button"
+              data-reveal
               onClick={copyEmail}
               className="mt-9 inline-flex max-w-full items-center gap-3 border-0 border-b-2 border-pink/50 bg-transparent pb-1 text-left text-[clamp(20px,3vw,32px)] font-bold text-sun transition-colors hover:text-pink"
             >
@@ -1009,7 +1023,7 @@ export default function App() {
               {copied ? "Copied to clipboard" : ""}
             </span>
 
-            <div className="mt-8 space-y-1.5 font-code text-[15px] font-bold leading-relaxed sm:text-[17px]">
+            <div data-stagger className="mt-8 space-y-1.5 break-words font-code text-[15px] font-bold leading-relaxed sm:text-[17px]">
               <p>
                 <a
                   className="hover:text-pink"
@@ -1065,7 +1079,7 @@ export default function App() {
 
           <div
             aria-hidden="true"
-            className="flex min-h-[380px] min-w-[320px] flex-1 items-center justify-end gap-2 bg-forest px-8"
+            className="hidden min-h-[380px] flex-1 items-center justify-end gap-2 bg-forest px-8 md:flex"
           >
             {Array.from({ length: 9 }).map((_, index) => (
               <span
@@ -1083,9 +1097,9 @@ export default function App() {
 
       <footer
         id="art-footer"
-        className="relative flex justify-center overflow-hidden bg-butter px-6 py-24 sm:py-28"
+        className="relative flex justify-center overflow-hidden bg-butter px-5 py-12 md:py-28"
       >
-        <div
+        {wide && <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 mx-auto max-w-[1360px] select-none"
         >
@@ -1177,9 +1191,9 @@ export default function App() {
             height={116}
             className="absolute bottom-4 right-[12%] hidden w-24 sm:block sm:w-28 lg:right-[16%] lg:w-32"
           />
-        </div>
+        </div>}
         <div className="studio-footer">
-          <video
+          {wide && <video
             src="/videos/artist.mp4"
             width={1920}
             height={1080}
@@ -1189,9 +1203,9 @@ export default function App() {
             preload="auto"
             aria-hidden="true"
             className="aspect-video w-44 shrink-0 object-contain sm:w-56"
-          />
+          />}
 
-          <p className="font-young text-[clamp(22px,3vw,29px)] leading-[1.35] text-[#0b4f6c]">
+          <p data-reveal className="font-young text-[clamp(22px,3vw,29px)] leading-[1.35] text-[#0b4f6c]">
             I love painting when I&apos;m not in front of the computer
           </p>
 
@@ -1248,7 +1262,7 @@ export default function App() {
         </div>
       </footer>
 
-      <Mascot line={activeLine} spin={spin} look={look} scene={scene} onSay={say} />
+      <Mascot line={activeLine} spin={spin} look={look} scene={scene} wide={wide} onSay={say} />
 
       <dialog
         ref={videoDialogRef}
@@ -1285,7 +1299,7 @@ export default function App() {
       </dialog>
     </div>)}
     </div>
-    {loading && <PortfolioLoader contentRef={contentRef} route={route} onReady={startIntroSwipe} />}
+    {loading && <PortfolioLoader contentRef={contentRef} route={route} wide={wide} onReady={startIntroSwipe} />}
     <PaintBrushTransition active={brushActive} onCovered={handleBrushCovered} onComplete={handleBrushComplete} />
     </>
   );

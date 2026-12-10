@@ -33,7 +33,7 @@ function ProjectSchematic({ type }: { type: NonNullable<Project['schematicType']
             <ShieldAlert className="h-3.5 w-3.5" />
             RYU_CONTROLLER :: 25_FLOW_FEATURES
           </span>
-          <span>10CON_2026</span>
+          <span>IEEE TENCON 2026</span>
         </div>
 
         <svg viewBox="0 0 320 100" className="relative z-10 w-full h-24 my-auto">

@@ -134,7 +134,7 @@ export default function HeroSection() {
             className="mt-8 grid grid-cols-3 gap-3 max-w-xl"
           >
             <div className="rounded-xl border border-sage-400/20 bg-pine-800/60 px-3.5 py-3">
-              <div className="font-mono text-xs text-sage-300">10Con &apos;26</div>
+              <div className="font-mono text-xs text-sage-300">IEEE TENCON &apos;26</div>
               <div className="mt-0.5 text-xs sm:text-sm font-semibold text-sage-50">
                 SDN ML Paper
               </div>
@@ -341,7 +341,7 @@ export default function HeroSection() {
                         <Activity className="h-3.5 w-3.5 text-celadon" />
                         Ryu Controller · CNN+LSTM
                       </span>
-                      <span className="text-celadon">10Con &apos;26</span>
+                      <span className="text-celadon">IEEE TENCON &apos;26</span>
                     </div>
                     {SDN_FLOW_LOGS.map((entry, idx) => (
                       <div

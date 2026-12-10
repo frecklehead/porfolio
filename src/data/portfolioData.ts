@@ -97,12 +97,12 @@ export const PROJECTS: Project[] = [
     title: "Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM",
     shortTitle: "SDN MITM Detector (CNN+LSTM)",
     description:
-      "Controller-level detector for ARP poisoning, SSL stripping, session hijacking and DNS hijacking in software-defined networks. A Ryu controller extracts 25 per-flow features and scores them with a CNN+LSTM, then blocks the attacker inline. Accepted at 10Con; live Mininet attacks were flagged within 5–20 seconds.",
+      "Controller-level detector for ARP poisoning, SSL stripping, session hijacking and DNS hijacking in software-defined networks. A Ryu controller extracts 25 per-flow features and scores them with a CNN+LSTM, then blocks the attacker inline. Accepted at IEEE TENCON; live Mininet attacks were flagged within 5–20 seconds.",
     explanation:
       "How it works: a Ryu controller mirrors live OpenFlow statistics into a 25-feature flow vector, a trained CNN+LSTM scores the sequence for attack behaviour, and a mitigation rule is pushed back to Open vSwitch before the session is hijacked. I evaluated it on a Mininet testbed with four attack families and measured detection latency, false positives, and inline recovery.",
     category: "Security & Systems",
     featured: true,
-    badge: "Accepted at 10Con",
+    badge: "Accepted at IEEE TENCON",
     metric: "5–20s Inline Mitigation",
     sourceUrl: "https://github.com/frecklehead/model_dl",
     schematicType: "sdn",
@@ -337,9 +337,9 @@ export const ACHIEVEMENTS: Achievement[] = [
     highlight: "1st Place Overall",
   },
   {
-    id: "10con-2026",
+    id: "tencon-2026",
     category: "Research",
-    title: "Paper Accepted at 10Con",
+    title: "Paper Accepted at IEEE TENCON",
     description:
       "“Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM” · a controller-level detector that also blocks the attacker inline.",
     date: "2026",
@@ -482,11 +482,9 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     paragraphs: [
       "I'm Prashamsa · a final-year Electronics & Communication Engineering student at Pulchowk Campus who builds and evaluates AI systems.",
       "My work sits between machine learning and full-stack engineering: network-security ML, retrieval-augmented learning tools, and real-time pose understanding.",
-      "I'm currently Chairperson of IEEE WIE Pulchowk, a Locus Hack-a-Week winner, and a 10Con-accepted researcher. I still believe the best hex colour is #00FF00.",
     ],
     highlights: [
       { label: "Focus", value: "Applied AI & Network Security" },
-      { label: "Leadership", value: "Chairperson · IEEE WIE Pulchowk" },
     ],
   },
   {
@@ -499,7 +497,7 @@ export const ABOUT_CHAPTERS: AboutChapter[] = [
     imageCaption: "From full-stack apps to inline SDN attack mitigation",
     paragraphs: [
       "I started in web development · weather apps and e-commerce storefronts · then got pulled into machine learning by a question I couldn't shake: how do you know when a network is lying to you?",
-      "That became my research focus: a CNN+LSTM detector for man-in-the-middle attacks in software-defined networks, accepted at 10Con. Around the same time, LabSathi won Locus Hack-a-Week 2025, and I've been building AI tools with real users since.",
+      "That became my research focus: a CNN+LSTM detector for man-in-the-middle attacks in software-defined networks, accepted at IEEE TENCON. Around the same time, LabSathi won Locus Hack-a-Week 2025, and I've been building AI tools with real users since.",
       "I've also interned for six months as a full-stack developer at Saubhagya Group, and completed Samsung Innovation Campus (Python & AI) and APNIC Academy's Asia Pacific Internet Engineering programme.",
       "These days I oscillate between research notebooks, Django and Next.js codebases, and far too many terminal tabs.",
     ],

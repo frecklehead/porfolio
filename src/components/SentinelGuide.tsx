@@ -9,7 +9,7 @@ const SCENE_LINES: Record<string, string> = {
   home: "Hi, I'm Pra's sentinel. Scroll down to explore SDN, RAG & 3D builds.",
   projects: 'Filter by domain or open any video demo to inspect the build.',
   skills: 'Click any stack chip to highlight the projects shipped with it.',
-  achievements: '10Con-accepted SDN research, Locus Hack-a-Week 1st place & IEEE Xtreme.',
+  achievements: 'SDN research accepted at IEEE TENCON, Locus Hack-a-Week 1st place & IEEE Xtreme.',
   volunteering: 'Leading IEEE WIE Pulchowk & CYBERSHIKSHIT security literacy.',
   about: 'Switch chapters to read field notes beyond the repository.',
   blog: 'Technical breakdowns on Transformers, tuning & ML pipelines.',
