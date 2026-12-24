@@ -1,25 +1,34 @@
-import Navbar from "./navbar/page";
-import Hero from "./hero/page";
-import Projects from "./projects/page";
-import Skills from "./skills/page";
-import Blog from "./blog/page";
-import Achievements from "./achievements/page";
-import Volunteering from "./volunteering/page";
-import About from "./about/page";
-import Contact from "./contact/page";
+import SmoothScroll from "@/components/site/SmoothScroll";
+import Nav from "@/components/site/Nav";
+import Hero from "@/components/site/Hero";
+import Intro from "@/components/site/Intro";
+import Research from "@/components/site/Research";
+import AiPath from "@/components/site/AiPath";
+import Projects from "@/components/site/Projects";
+import Skills from "@/components/site/Skills";
+import Work from "@/components/site/Work";
+import Journey from "@/components/site/Journey";
+import Recognition from "@/components/site/Recognition";
+import Blog from "@/components/site/Blog";
+import Contact from "@/components/site/Contact";
 
 export default function Home() {
   return (
-    <div className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-black">
-      <Navbar />
-      <Hero />
-      <Projects />
-      <Skills />
-      <Blog />
-      <Achievements />
-      <Volunteering />
-      <About />
+    <SmoothScroll>
+      <Nav />
+      <main>
+        <Hero />
+        <Intro />
+        <Research />
+        <AiPath />
+        <Projects />
+        <Skills />
+        <Work />
+        <Journey />
+        <Recognition />
+        <Blog />
+      </main>
       <Contact />
-    </div>
+    </SmoothScroll>
   );
 }

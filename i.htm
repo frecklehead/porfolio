@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | A Girl Who Codes But Also Paints</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --bg-pure: #FFFFFF;
+            --bg-off: #F7F5F0;
+            --accent-green: #4AE54A;
+            --text-dark: #1A3A1A;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-hand: 'Caveat', cursive;
+        }
+
+        /* Essential Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+            /* Custom cursor */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-pure);
+            color: var(--text-dark);
+            font-family: var(--font-mono);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Subtle Noise Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 16px;
+            height: 16px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: multiply;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-radius 0.3s;
+        }
+
+        .cursor.active {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(74, 229, 74, 0.4);
+            border: 2px solid var(--accent-green);
+        }
+
+        /* Layout & Typography Rules */
+        section {
+            min-height: 100vh;
+            padding: 10vh 5vw;
+            position: relative;
+            border-bottom: 1px solid rgba(26, 58, 26, 0.1);
+            /* Notebook ruled line */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            width: 100%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-serif);
+            font-weight: 300;
+        }
+
+        .tag {
+            font-family: var(--font-hand);
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            transform: rotate(-5deg);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: -2%;
+            width: 104%;
+            height: 30%;
+            background: var(--accent-green);
+            z-index: -1;
+            transform: rotate(-2deg);
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .highlight:hover::after {
+            opacity: 1;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            margin: 0 10px;
+            vertical-align: middle;
+        }
+
+        /* SVG Decorative */
+        .svg-doodle {
+            position: absolute;
+            z-index: 0;
+            stroke: var(--text-dark);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+        }
+
+        /* ======================== */
+        /* HERO SECTION */
+        /* ======================== */
+        .hero {
+            background-color: var(--bg-pure);
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 12vw, 12rem);
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 2;
+            word-wrap: break-word;
+        }
+
+        .hero-title span {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-subtitle {
+            margin-top: 4vh;
+            font-size: clamp(1rem, 1.5vw, 1.5rem);
+            max-width: 500px;
+            text-transform: lowercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-star {
+            top: 20%;
+            right: 15%;
+            width: 60px;
+            stroke: var(--accent-green);
+        }
+
+        .hero-bracket {
+            bottom: 10%;
+            left: 10%;
+            width: 120px;
+            opacity: 0.2;
+        }
+
+        /* ======================== */
+        /* ABOUT SECTION */
+        /* ======================== */
+        .about {
+            background-color: var(--bg-off);
+            align-items: center;
+            flex-direction: row;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5vw;
+            align-items: center;
+        }
+
+        .about-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.4;
+        }
+
+        .about-text p {
+            margin-bottom: 2rem;
+        }
+
+        .about-mono {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+        }
+
+        .polaroid {
+            background: var(--bg-pure);
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 10px 40px rgba(26, 58, 26, 0.08);
+            transform: rotate(3deg);
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            transition: transform 0.4s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .polaroid-inner {
+            background: #EBEBEB;
+            aspect-ratio: 4/5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-hand);
+            color: rgba(26, 58, 26, 0.5);
+            font-size: 1.5rem;
+        }
+
+        .polaroid-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-hand);
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        .about-flower {
+            top: -20px;
+            left: -30px;
+            width: 50px;
+            stroke: var(--accent-green);
+            transform: rotate(-15deg);
+        }
+
+        /* ======================== */
+        /* WORK SECTION */
+        /* ======================== */
+        .work {
+            background-color: var(--bg-pure);
+        }
+
+        .projects-grid {
+            margin-top: 5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .project-card {
+            position: relative;
+            padding: 3rem 2rem;
+            background: var(--bg-off);
+            /* Torn edge effect using clip-path */
+            clip-path: polygon(0% 0%, 100% 2%, 98% 100%, 1% 98%);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            clip-path: polygon(1% 1%, 99% 0%, 100% 99%, 0% 100%);
+        }
+
+        .project-card:hover::before {
+            border-color: var(--accent-green);
+        }
+
+        .project-year {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: var(--accent-green);
+            color: var(--text-dark);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 2px;
+            transform: rotate(-2deg);
+        }
+
+        .tech-tag:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        /* Tape effect */
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 100px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        /* ======================== */
+        /* SKILLS SECTION */
+        /* ======================== */
+        .skills {
+            background-color: var(--bg-off);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .skills-container {
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-item {
+            position: absolute;
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            color: var(--text-dark);
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .skill-item:hover {
+            color: var(--accent-green);
+            font-family: var(--font-hand);
+            z-index: 10;
+        }
+
+        .skill-mono {
+            font-family: var(--font-mono);
+            font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+            text-transform: uppercase;
+        }
+
+        /* SVG connecting lines for mind map feel */
+        .mindmap-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        /* ======================== */
+        /* CONTACT SECTION */
+        /* ======================== */
+        .contact {
+            background-color: var(--bg-pure);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .contact-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .email-link {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: var(--text-dark);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            font-style: italic;
+        }
+
+        .email-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-green);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .email-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .social-links {
+            margin-top: 4rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .social-links a {
+            font-family: var(--font-hand);
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-green);
+            transform: translateY(-3px) rotate(5deg);
+        }
+
+        .footer-note {
+            margin-top: 10vh;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* Code Snippet Decoration */
+        .code-art {
+            position: absolute;
+            right: 0;
+            bottom: 10%;
+            background: var(--text-dark);
+            color: var(--bg-pure);
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            transform: rotate(4deg);
+            box-shadow: 10px 10px 0 var(--accent-green);
+            max-width: 300px;
+            opacity: 0.9;
+        }
+
+        .code-art span.green {
+            color: var(--accent-green);
+        }
+
+        .code-art span.grey {
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .code-art {
+                display: none;
+            }
+
+            .cursor {
+                display: none;
+                /* No custom cursor on mobile */
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .project-card:hover {
+                transform: none;
+            }
+
+            .polaroid {
+                margin-top: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <!-- Decorative SVG -->
+        <svg class="svg-doodle hero-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path class="draw-path" d="M50 10 L60 40 L90 50 L60 60 L50 90 L40 60 L10 50 L40 40 Z" />
+        </svg>
+
+        <svg class="svg-doodle hero-bracket" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+            <path class="draw-path" d="M80 10 C30 10, 30 90, 10 100 C30 110, 30 190, 80 190" />
+        </svg>
+
+        <div class="container">
+            <div class="tag">hello, i'm</div>
+            <h1 class="hero-title">
+                <span class="title-line">Evelyn</span>
+                <span class="title-line" style="text-indent: 10vw;">Harper <span class="dot"></span></span>
+            </h1>
+            <p class="hero-subtitle">
+                a girl who codes <span class="highlight">but also paints</span>. crafting digital experiences with an
+                editorial eye and a hacker's spirit.
+            </p>
+        </div>
+
+        <div class="code-art">
+            <div class="code-line"><span class="green">const</span> creator <span class="green">=</span> {</div>
+            <div class="code-line">&nbsp;&nbsp;medium: [<span class="green">'code'</span>, <span
+                    class="green">'canvas'</span>],</div>
+            <div class="code-line">&nbsp;&nbsp;style: <span class="green">'editorial_hacker'</span>,</div>
+            <div class="code-line">&nbsp;&nbsp;render: () <span class="green">=></span> <span class="green">true</span>
+            </div>
+            <div class="code-line">};</div>
+            <div class="code-line"><span class="grey">// compiling aesthetics...</span></div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="container about-content">
+            <div>
+                <div class="tag">my story →</div>
+                <div class="about-text">
+                    <p>I believe code is just another <span class="highlight">medium for art</span>. My work lives in
+                        the intersection of strict logic and organic creativity.</p>
+                    <p>When I'm not writing functions, I'm sketching out urban landscapes or experimenting with
+                        typography in my physical zines.</p>
+                </div>
+                <div class="about-mono">
+                    > Based in New York<br>
+                    > 5 years making things on the internet
+                </div>
+            </div>
+
+            <div class="polaroid">
+                <!-- Tape -->
+                <div class="tape"></div>
+                <!-- Decorative SVG on Polaroid -->
+                <svg class="svg-doodle about-flower" viewBox="0 0 100 100">
+                    <path class="draw-path"
+                        d="M50 50 C50 20 20 20 50 50 C80 20 50 20 50 50 C80 80 50 80 50 50 C20 80 50 80 50 50" />
+                    <circle cx="50" cy="50" r="5" fill="var(--bg-off)" />
+                </svg>
+
+                <div class="polaroid-inner">
+                    [ image goes here ]
+                </div>
+                <div class="polaroid-caption">me, probably coding.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK SECTION -->
+    <section class="work" id="work">
+        <div class="container">
+            <h2 class="hero-title" style="font-size: clamp(3rem, 8vw, 6rem);">Selected <br><span
+                    style="text-indent: 5vw; display:block;">Archive <span class="dot"></span></span></h2>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <a href="#" class="project-card">
+                    <div class="tape" style="left: 20%; transform: rotate(5deg);"></div>
+                    <div class="project-year">2026_01</div>
+                    <h3 class="project-title">Gallery Void</h3>
+                    <p class="project-desc">An immersive virtual art gallery built for independent street artists to
+                        showcase their spray-painted murals.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">WebGL</span>
+                        <span class="tech-tag">Three.js</span>
+                        <span class="tech-tag">React</span>
+                    </div>
+                </a>
+
+                <!-- Project 2 -->
+                <a href="#" class="project-card" style="margin-top: 2rem;">
+                    <div class="tape" style="left: 80%; transform: rotate(-4deg);"></div>
+                    <div class="project-year">2025_11</div>
+                    <h3 class="project-title">Zine Machine</h3>
+                    <p class="project-desc">A digital tool that lets writers generate printable, beautifully typeset
+                        physical zines directly from markdown.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">CSS Grid</span>
+                        <span class="tech-tag">Print Media</span>
+                    </div>
+                </a>
+
+                <!-- Project 3 -->
+                <a href="#" class="project-card">
+                    <div class="tape"></div>
+                    <div class="project-year">2025_06</div>
+                    <h3 class="project-title">Midnight API</h3>
+                    <p class="project-desc">A beautifully documented public API providing daily creative prompts. Dark
+                        mode by default, elegant typography.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express</span>
+                        <span class="tech-tag">Typography</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="tag" style="margin-bottom: 2rem;">tools of the trade</div>
+
+            <div class="skills-container" id="skills-cloud">
+                <!-- Connecting lines SVG -->
+                <svg class="mindmap-lines" id="mindmap">
+                    <!-- Lines will be injected by JS for organic feel -->
+                </svg>
+
+                <div class="skill-item" style="top: 10%; left: 20%; transform: rotate(-5deg);">JavaScript</div>
+                <div class="skill-item skill-mono" style="top: 25%; left: 60%; transform: rotate(2deg);">React.js</div>
+                <div class="skill-item" style="top: 45%; left: 30%; transform: rotate(-2deg); font-size: 4rem;">CSS Art
+                </div>
+                <div class="skill-item skill-mono" style="top: 60%; left: 70%; transform: rotate(5deg);">GSAP</div>
+                <div class="skill-item" style="top: 75%; left: 15%; transform: rotate(-4deg);">Three.js</div>
+                <div class="skill-item skill-mono" style="top: 80%; left: 55%; transform: rotate(1deg);">Figma</div>
+                <div class="skill-item"
+                    style="top: 20%; left: 40%; transform: rotate(3deg); color: var(--accent-green);">Concept Design
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="tag">let's create together</div>
+            <h2 class="contact-title">Say Hello.</h2>
+            <a href="mailto:hello@example.com" class="email-link">hello@evelynharper.com</a>
+
+            <div class="social-links">
+                <a href="#">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                        </path>
+                    </svg>
+                    Github
+                </a>
+                <a href="#">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram
+                </a>
+                <a href="#">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                    Website
+                </a>
+            </div>
+
+            <div class="footer-note">
+                Handcrafted with code & coffee. &copy; 2026 Evelyn Harper.
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactions Script -->
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const interactiveElements = document.querySelectorAll('a, .skill-item, .project-card, .highlight');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+        });
+
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // SVG Drawing Animation
+        const drawPaths = document.querySelectorAll('.draw-path');
+        drawPaths.forEach(path => {
+            const length = path.getTotalLength();
+            gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+
+            gsap.to(path, {
+                strokeDashoffset: 0,
+                duration: 2,
+                ease: "power2.inOut",
+                scrollTrigger: {
+                    trigger: path,
+                    start: "top 80%",
+                }
+            });
+        });
+
+        // Hero Parallax & Reveal
+        gsap.from(".hero-title .title-line", {
+            y: 100,
+            opacity: 0,
+            duration: 1.5,
+            stagger: 0.2,
+            ease: "expo.out",
+            delay: 0.2
+        });
+
+        gsap.from(".code-art", {
+            x: 50,
+            opacity: 0,
+            duration: 1,
+            delay: 1,
+            ease: "back.out(1.7)"
+        });
+
+        // Fade in sections on scroll
+        const sections = gsap.utils.toArray('section:not(.hero)');
+        sections.forEach(section => {
+            gsap.from(section, {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 70%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Project Cards stagger
+        gsap.from(".project-card", {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: ".projects-grid",
+                start: "top 80%"
+            }
+        });
+
+        // Draw random lines for skills mind map
+        function initMindmap() {
+            const svg = document.getElementById('mindmap');
+            const items = document.querySelectorAll('.skill-item');
+            if (window.innerWidth < 768) return; // skip complex lines on mobile
+
+            for (let i = 0; i < items.length - 1; i++) {
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+
+                // Get rough center points of elements using their inline style percentages
+                const rect1 = items[i];
+                const rect2 = items[i + 1];
+
+                line.setAttribute("x1", rect1.style.left);
+                line.setAttribute("y1", rect1.style.top);
+                line.setAttribute("x2", rect2.style.left);
+                line.setAttribute("y2", rect2.style.top);
+                line.setAttribute("stroke", "var(--text-dark)");
+                line.setAttribute("stroke-width", "1");
+                line.setAttribute("stroke-dasharray", "5,5");
+
+                svg.appendChild(line);
+            }
+        }
+
+        // Timeout to ensure layout is ready
+        setTimeout(initMindmap, 500);
+
+    </script>
+</body>
+
+</html>

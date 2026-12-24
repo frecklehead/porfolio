@@ -5,10 +5,22 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/lib/**/*.js",
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-instrument)', 'system-ui', 'sans-serif']
+  		},
   		colors: {
+  			ink: '#17301F',
+  			forest: '#24523B',
+  			matcha: '#BBD6A3',
+  			sprout: '#D9EE9B',
+  			pistachio: '#E3EDCB',
+  			cream: '#FAFAF2',
+  			sage: '#94BD9B',
+  			blush: '#F6CFD6',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
