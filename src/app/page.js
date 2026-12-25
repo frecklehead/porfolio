@@ -1,7 +1,7 @@
 import SmoothScroll from "@/components/site/SmoothScroll";
 import Nav from "@/components/site/Nav";
 import Hero from "@/components/site/Hero";
-import Intro from "@/components/site/Intro";
+import Lately from "@/components/site/Lately";
 import Research from "@/components/site/Research";
 import AiPath from "@/components/site/AiPath";
 import Projects from "@/components/site/Projects";
@@ -18,7 +18,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Intro />
+        <Lately />
         <Research />
         <AiPath />
         <Projects />

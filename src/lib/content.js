@@ -18,20 +18,20 @@ export const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const PAPER = {
-  title: "Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM",
-  text: "A detector that lives in the controller of a software-defined network. It scores every flow with a CNN+LSTM and blocks the attacker inline, covering ARP poisoning, SSL stripping, session hijacking and DNS hijacking.",
-  facts: [
-    { value: "25", label: "features read from each flow" },
-    { value: "4", label: "types of attack covered" },
-    { value: "5 to 20 s", label: "to flag live attacks in Mininet" },
-  ],
-  code: "https://github.com/frecklehead/model_dl",
-};
+export const LATELY = [
+  { title: "ANAIS scholarship", text: "Received a scholarship to the Annual Nepal AI School, run by NAAMII.", fill: "bg-pistachio" },
+  { title: "AWS Certified Solutions Architect, Associate", text: "Certified in July 2026.", href: "/aws-solutions-architect-associate.pdf", link: "View certificate", fill: "bg-matcha" },
+];
 
-export const MORE_RESEARCH = [
-  { field: "Speech processing", title: "Target Speaker Extraction" },
-  { field: "Media verification", title: "Evidence-Grounded Detection of Old Videos Reposted as New" },
+export const SIDE_LINKS = [
+  { label: "prashade.art", href: "https://prashade.art", text: "a paint mixer" },
+  { label: "espressyo.online", href: "https://espressyo.online", text: "a barista game" },
+];
+
+export const RESEARCH = [
+  { picture: "speech", field: "Speech processing", title: "Target Speaker Extraction", text: "Isolating one person's voice from background noise and overlapping speech.", status: "In progress" },
+  { picture: "video", field: "Media verification", title: "Evidence-Grounded Detection of Old Videos Reposted as New", text: "Tracing reposted footage back to its older source, with matching frames as evidence.", status: "In progress" },
+  { picture: "network", field: "Network security", title: "Detecting Man-in-the-Middle Attacks in SDN with CNN+LSTM", text: "Scoring network flows with deep learning to spot and block an attacker.", status: "Accepted at IEEE TENCON", code: "https://github.com/frecklehead/model_dl" },
 ];
 
 export const AI_PATH = [
@@ -39,7 +39,7 @@ export const AI_PATH = [
   { label: "Training", title: "Samsung Innovation Campus", text: "Graduated from the Python and AI programme. My capstone, Sambridha Kisan, recommends crops and tracks market prices for farmers.", href: "https://github.com/frecklehead/SIC-AI-Project", link: "Sambridha Kisan" },
   { label: "Hackathons", title: "First place with LabSathi", text: "Retrieval-augmented AI agents guide students through simulated science experiments. It won Locus Hack-a-Week 2025.", href: "https://github.com/frecklehead/labsathi", link: "LabSathi" },
   { label: "Community", title: "Chairing IEEE Women in Engineering", text: "I lead the Pulchowk affinity group, running women-led outreach on AI and security." },
-  { label: "Research", title: "A paper accepted at IEEE TENCON", text: "Deep learning that catches attackers inside a network, now moving on to speech and video verification.", href: "#research", link: "See the research" },
+  { label: "Research", title: "Speech, video and networks", text: "Isolating voices, tracing reposted videos and detecting network attacks, with a paper accepted at IEEE TENCON.", href: "#research", link: "See the research" },
 ];
 
 export const FEATURED = [

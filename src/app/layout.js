@@ -13,7 +13,7 @@ const instrument = Instrument_Sans({
 });
 
 const description =
-  "Software engineer and AI researcher in Kathmandu, Nepal. Author of an IEEE TENCON paper on network attack detection, and builder of LabSathi.";
+  "Software engineer and AI researcher in Kathmandu, Nepal. Researching speech, video verification and network security, and builder of LabSathi.";
 
 export const metadata = {
   title: "Prashamsa Aryal, Software Engineer and AI Researcher",
